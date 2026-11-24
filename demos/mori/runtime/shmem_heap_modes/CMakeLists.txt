@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.21)
+project(shmem_heap_modes LANGUAGES HIP CXX)
+find_package(HIP REQUIRED)
+add_executable(shmem_heap_modes src/shmem_heap_modes.hip)
+target_compile_options(shmem_heap_modes PRIVATE -O2)

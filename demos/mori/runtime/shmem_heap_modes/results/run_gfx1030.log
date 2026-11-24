@@ -1,0 +1,5 @@
+device=gfx1030 warpSize=32
+M1 static heap (Uncached + offset alloc): fill/readback=OK bump-order=y -> PASS
+M2 VMM mode (reserve+create+map+setAccess): fill/readback=OK -> PASS
+M3 isolation mode (independent allocs): fill/readback=OK non-adjacent=n -> PASS
+ALL PASS

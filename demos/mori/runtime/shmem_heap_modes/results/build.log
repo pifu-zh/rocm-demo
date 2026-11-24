@@ -1,0 +1,39 @@
+-- HIP: Using hipcc from relative path: /opt/rocm/bin/hipcc
+-- HIP_PLATFORM using hip_HIPCONFIG_EXECUTABLE: amd
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/zhuo/workspace/src/mori/demos/runtime/shmem_heap_modes/build
+[1/2] Building HIP object CMakeFiles/shmem_heap_modes.dir/src/shmem_heap_modes.hip.o
+/home/zhuo/workspace/src/mori/demos/runtime/shmem_heap_modes/src/shmem_heap_modes.hip:107:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  107 |     hipMemUnmap(flat, 2ULL << 20);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/mori/demos/runtime/shmem_heap_modes/src/shmem_heap_modes.hip:108:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  108 |     hipMemRelease(h);
+      |     ^~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/mori/demos/runtime/shmem_heap_modes/src/shmem_heap_modes.hip:109:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  109 |     hipMemAddressFree(flat, 8ULL << 20);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/mori/demos/runtime/shmem_heap_modes/src/shmem_heap_modes.hip:131:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  131 |     hipFree(x); hipFree(y);
+      |     ^~~~~~~~~~
+/home/zhuo/workspace/src/mori/demos/runtime/shmem_heap_modes/src/shmem_heap_modes.hip:131:17: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  131 |     hipFree(x); hipFree(y);
+      |                 ^~~~~~~~~~
+5 warnings generated when compiling for gfx1030.
+/home/zhuo/workspace/src/mori/demos/runtime/shmem_heap_modes/src/shmem_heap_modes.hip:107:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  107 |     hipMemUnmap(flat, 2ULL << 20);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/mori/demos/runtime/shmem_heap_modes/src/shmem_heap_modes.hip:108:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  108 |     hipMemRelease(h);
+      |     ^~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/mori/demos/runtime/shmem_heap_modes/src/shmem_heap_modes.hip:109:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  109 |     hipMemAddressFree(flat, 8ULL << 20);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/mori/demos/runtime/shmem_heap_modes/src/shmem_heap_modes.hip:131:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  131 |     hipFree(x); hipFree(y);
+      |     ^~~~~~~~~~
+/home/zhuo/workspace/src/mori/demos/runtime/shmem_heap_modes/src/shmem_heap_modes.hip:131:17: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  131 |     hipFree(x); hipFree(y);
+      |                 ^~~~~~~~~~
+5 warnings generated when compiling for host.
+[2/2] Linking HIP executable shmem_heap_modes
