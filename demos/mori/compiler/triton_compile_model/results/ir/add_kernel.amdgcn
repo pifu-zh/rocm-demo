@@ -1,0 +1,573 @@
+	.amdgcn_target "amdgcn-amd-amdhsa--gfx1030"
+	.amdhsa_code_object_version 5
+	.text
+	.globl	add_kernel                      ; -- Begin function add_kernel
+	.p2align	8
+	.type	add_kernel,@function
+add_kernel:                             ; @add_kernel
+.Lfunc_begin0:
+	.file	1 "/home/zhuo/workspace/src/mori/demos/compiler/triton_compile_model/src" "kernel.py"
+	.loc	1 7 0                           ; kernel.py:7:0
+	.cfi_sections .debug_frame
+	.cfi_startproc
+; %bb.0:
+	s_clause 0x1
+	s_load_dword s9, s[4:5], 0x18
+	s_load_dwordx2 s[12:13], s[4:5], 0x0
+.Ltmp0:
+	.loc	1 9 17 prologue_end             ; kernel.py:9:17
+	s_lshl_b32 s14, s6, 10
+	v_mov_b32_e32 v13, 0
+	.loc	1 9 25 is_stmt 0                ; kernel.py:9:25
+	v_or_b32_e32 v7, s14, v0
+	v_mov_b32_e32 v15, 0
+	.loc	1 11 24 is_stmt 1               ; kernel.py:11:24
+	v_ashrrev_i32_e32 v8, 31, v7
+	v_lshlrev_b64 v[1:2], 2, v[7:8]
+	.loc	1 10 18                         ; kernel.py:10:18
+	s_waitcnt lgkmcnt(0)
+	v_cmp_gt_i32_e32 vcc_lo, s9, v7
+	.loc	1 11 24                         ; kernel.py:11:24
+	v_add_co_u32 v3, s0, s12, v1
+	v_add_co_ci_u32_e64 v4, null, s13, v2, s0
+	.loc	1 11 16 is_stmt 0               ; kernel.py:11:16
+	s_and_saveexec_b32 s0, vcc_lo
+	s_cbranch_execz .LBB0_2
+; %bb.1:
+	global_load_dword v15, v[3:4], off
+.LBB0_2:
+	.loc	1 0 16                          ; kernel.py:0:16
+	s_or_b32 exec_lo, exec_lo, s0
+	.loc	1 9 25 is_stmt 1                ; kernel.py:9:25
+	v_or_b32_e32 v5, 0x80, v7
+	.loc	1 10 18                         ; kernel.py:10:18
+	v_cmp_gt_i32_e64 s0, s9, v5
+	.loc	1 11 16                         ; kernel.py:11:16
+	s_and_saveexec_b32 s1, s0
+	s_cbranch_execz .LBB0_4
+; %bb.3:
+	global_load_dword v13, v[3:4], off offset:512
+.LBB0_4:
+	.loc	1 0 16 is_stmt 0                ; kernel.py:0:16
+	s_or_b32 exec_lo, exec_lo, s1
+	.loc	1 9 25 is_stmt 1                ; kernel.py:9:25
+	v_or_b32_e32 v5, 0x100, v7
+	v_mov_b32_e32 v14, 0
+	v_mov_b32_e32 v17, 0
+	.loc	1 10 18                         ; kernel.py:10:18
+	v_cmp_gt_i32_e64 s1, s9, v5
+	.loc	1 11 16                         ; kernel.py:11:16
+	s_and_saveexec_b32 s2, s1
+	s_cbranch_execz .LBB0_6
+; %bb.5:
+	global_load_dword v17, v[3:4], off offset:1024
+.LBB0_6:
+	.loc	1 0 16 is_stmt 0                ; kernel.py:0:16
+	s_or_b32 exec_lo, exec_lo, s2
+	.loc	1 9 25 is_stmt 1                ; kernel.py:9:25
+	v_or_b32_e32 v5, 0x180, v7
+	.loc	1 10 18                         ; kernel.py:10:18
+	v_cmp_gt_i32_e64 s2, s9, v5
+	.loc	1 11 16                         ; kernel.py:11:16
+	s_and_saveexec_b32 s3, s2
+	s_cbranch_execz .LBB0_8
+; %bb.7:
+	global_load_dword v14, v[3:4], off offset:1536
+.LBB0_8:
+	.loc	1 0 16 is_stmt 0                ; kernel.py:0:16
+	s_or_b32 exec_lo, exec_lo, s3
+	.loc	1 9 25 is_stmt 1                ; kernel.py:9:25
+	v_or_b32_e32 v3, 0x200, v7
+	v_mov_b32_e32 v16, 0
+	v_mov_b32_e32 v18, 0
+	.loc	1 11 24                         ; kernel.py:11:24
+	v_ashrrev_i32_e32 v4, 31, v3
+	.loc	1 10 18                         ; kernel.py:10:18
+	v_cmp_gt_i32_e64 s3, s9, v3
+	v_lshlrev_b64 v[3:4], 2, v[3:4]
+	.loc	1 11 16                         ; kernel.py:11:16
+	s_and_saveexec_b32 s7, s3
+	s_cbranch_execz .LBB0_10
+; %bb.9:
+	.loc	1 11 24 is_stmt 0               ; kernel.py:11:24
+	v_add_co_u32 v5, s6, s12, v3
+	v_add_co_ci_u32_e64 v6, null, s13, v4, s6
+	.loc	1 11 16                         ; kernel.py:11:16
+	global_load_dword v18, v[5:6], off
+.LBB0_10:
+	.loc	1 0 16                          ; kernel.py:0:16
+	s_or_b32 exec_lo, exec_lo, s7
+	.loc	1 9 25 is_stmt 1                ; kernel.py:9:25
+	v_or_b32_e32 v8, 0x280, v7
+	.loc	1 11 24                         ; kernel.py:11:24
+	v_ashrrev_i32_e32 v9, 31, v8
+	.loc	1 10 18                         ; kernel.py:10:18
+	v_cmp_gt_i32_e64 s6, s9, v8
+	v_lshlrev_b64 v[5:6], 2, v[8:9]
+	.loc	1 11 16                         ; kernel.py:11:16
+	s_and_saveexec_b32 s8, s6
+	s_cbranch_execz .LBB0_12
+; %bb.11:
+	.loc	1 11 24 is_stmt 0               ; kernel.py:11:24
+	v_add_co_u32 v8, s7, s12, v5
+	v_add_co_ci_u32_e64 v9, null, s13, v6, s7
+	.loc	1 11 16                         ; kernel.py:11:16
+	global_load_dword v16, v[8:9], off
+.LBB0_12:
+	.loc	1 0 16                          ; kernel.py:0:16
+	s_or_b32 exec_lo, exec_lo, s8
+	s_load_dwordx2 s[10:11], s[4:5], 0x8
+	.loc	1 9 25 is_stmt 1                ; kernel.py:9:25
+	v_or_b32_e32 v7, 0x300, v7
+	v_mov_b32_e32 v19, 0
+	v_mov_b32_e32 v20, 0
+	.loc	1 11 24                         ; kernel.py:11:24
+	v_ashrrev_i32_e32 v8, 31, v7
+	.loc	1 10 18                         ; kernel.py:10:18
+	v_cmp_gt_i32_e64 s7, s9, v7
+	v_lshlrev_b64 v[7:8], 2, v[7:8]
+	.loc	1 11 16                         ; kernel.py:11:16
+	s_and_saveexec_b32 s15, s7
+	s_cbranch_execz .LBB0_14
+; %bb.13:
+	.loc	1 11 24 is_stmt 0               ; kernel.py:11:24
+	v_add_co_u32 v9, s8, s12, v7
+	v_add_co_ci_u32_e64 v10, null, s13, v8, s8
+	.loc	1 11 16                         ; kernel.py:11:16
+	global_load_dword v20, v[9:10], off
+.LBB0_14:
+	.loc	1 0 16                          ; kernel.py:0:16
+	s_or_b32 exec_lo, exec_lo, s15
+	.loc	1 9 25 is_stmt 1                ; kernel.py:9:25
+	v_or3_b32 v11, v0, s14, 0x380
+	.loc	1 11 24                         ; kernel.py:11:24
+	v_ashrrev_i32_e32 v12, 31, v11
+	.loc	1 10 18                         ; kernel.py:10:18
+	v_cmp_gt_i32_e64 s8, s9, v11
+	v_lshlrev_b64 v[9:10], 2, v[11:12]
+	.loc	1 11 16                         ; kernel.py:11:16
+	s_and_saveexec_b32 s14, s8
+	s_cbranch_execz .LBB0_16
+; %bb.15:
+	.loc	1 11 24 is_stmt 0               ; kernel.py:11:24
+	v_add_co_u32 v11, s9, s12, v9
+	v_add_co_ci_u32_e64 v12, null, s13, v10, s9
+	.loc	1 11 16                         ; kernel.py:11:16
+	global_load_dword v19, v[11:12], off
+.LBB0_16:
+	.loc	1 0 16                          ; kernel.py:0:16
+	s_or_b32 exec_lo, exec_lo, s14
+	.loc	1 12 24 is_stmt 1               ; kernel.py:12:24
+	s_waitcnt lgkmcnt(0)
+	v_add_co_u32 v11, s9, s10, v1
+	v_add_co_ci_u32_e64 v12, null, s11, v2, s9
+	v_mov_b32_e32 v21, 0
+	v_mov_b32_e32 v23, 0
+	.loc	1 12 16 is_stmt 0               ; kernel.py:12:16
+	s_and_saveexec_b32 s9, vcc_lo
+	s_cbranch_execz .LBB0_18
+; %bb.17:
+	global_load_dword v23, v[11:12], off
+.LBB0_18:
+	.loc	1 0 16                          ; kernel.py:0:16
+	s_or_b32 exec_lo, exec_lo, s9
+	.loc	1 12 16                         ; kernel.py:12:16
+	s_and_saveexec_b32 s9, s0
+	s_cbranch_execz .LBB0_20
+; %bb.19:
+	global_load_dword v21, v[11:12], off offset:512
+.LBB0_20:
+	.loc	1 0 16                          ; kernel.py:0:16
+	s_or_b32 exec_lo, exec_lo, s9
+	v_mov_b32_e32 v22, 0
+	v_mov_b32_e32 v24, 0
+	.loc	1 12 16                         ; kernel.py:12:16
+	s_and_saveexec_b32 s9, s1
+	s_cbranch_execz .LBB0_22
+; %bb.21:
+	global_load_dword v24, v[11:12], off offset:1024
+.LBB0_22:
+	.loc	1 0 16                          ; kernel.py:0:16
+	s_or_b32 exec_lo, exec_lo, s9
+	.loc	1 12 16                         ; kernel.py:12:16
+	s_and_saveexec_b32 s9, s2
+	s_cbranch_execz .LBB0_24
+; %bb.23:
+	global_load_dword v22, v[11:12], off offset:1536
+.LBB0_24:
+	.loc	1 0 16                          ; kernel.py:0:16
+	s_or_b32 exec_lo, exec_lo, s9
+	v_mov_b32_e32 v11, 0
+	v_mov_b32_e32 v25, 0
+	.loc	1 12 16                         ; kernel.py:12:16
+	s_and_saveexec_b32 s12, s3
+	s_cbranch_execz .LBB0_26
+; %bb.25:
+	.loc	1 12 24                         ; kernel.py:12:24
+	v_add_co_u32 v25, s9, s10, v3
+	v_add_co_ci_u32_e64 v26, null, s11, v4, s9
+	.loc	1 12 16                         ; kernel.py:12:16
+	global_load_dword v25, v[25:26], off
+.LBB0_26:
+	.loc	1 0 16                          ; kernel.py:0:16
+	s_or_b32 exec_lo, exec_lo, s12
+	.loc	1 12 16                         ; kernel.py:12:16
+	s_and_saveexec_b32 s12, s6
+	s_cbranch_execz .LBB0_28
+; %bb.27:
+	.loc	1 12 24                         ; kernel.py:12:24
+	v_add_co_u32 v11, s9, s10, v5
+	v_add_co_ci_u32_e64 v12, null, s11, v6, s9
+	.loc	1 12 16                         ; kernel.py:12:16
+	global_load_dword v11, v[11:12], off
+.LBB0_28:
+	.loc	1 0 16                          ; kernel.py:0:16
+	s_or_b32 exec_lo, exec_lo, s12
+	s_load_dwordx2 s[12:13], s[4:5], 0x10
+	v_mov_b32_e32 v12, 0
+	v_mov_b32_e32 v26, 0
+	.loc	1 12 16                         ; kernel.py:12:16
+	s_and_saveexec_b32 s5, s7
+	s_cbranch_execz .LBB0_30
+; %bb.29:
+	.loc	1 12 24                         ; kernel.py:12:24
+	v_add_co_u32 v26, s4, s10, v7
+	v_add_co_ci_u32_e64 v27, null, s11, v8, s4
+	.loc	1 12 16                         ; kernel.py:12:16
+	global_load_dword v26, v[26:27], off
+.LBB0_30:
+	.loc	1 0 16                          ; kernel.py:0:16
+	s_or_b32 exec_lo, exec_lo, s5
+	.loc	1 12 16                         ; kernel.py:12:16
+	s_and_saveexec_b32 s5, s8
+	s_cbranch_execz .LBB0_32
+; %bb.31:
+	.loc	1 12 24                         ; kernel.py:12:24
+	v_add_co_u32 v27, s4, s10, v9
+	v_add_co_ci_u32_e64 v28, null, s11, v10, s4
+	.loc	1 12 16                         ; kernel.py:12:16
+	global_load_dword v12, v[27:28], off
+.LBB0_32:
+	.loc	1 0 16                          ; kernel.py:0:16
+	s_or_b32 exec_lo, exec_lo, s5
+	.loc	1 13 21 is_stmt 1               ; kernel.py:13:21
+	s_waitcnt lgkmcnt(0)
+	v_add_co_u32 v0, s4, s12, v1
+	v_add_co_ci_u32_e64 v1, null, s13, v2, s4
+	.loc	1 13 27 is_stmt 0               ; kernel.py:13:27
+	s_and_saveexec_b32 s4, vcc_lo
+	s_cbranch_execnz .LBB0_41
+; %bb.33:
+	.loc	1 0 27                          ; kernel.py:0:27
+	s_or_b32 exec_lo, exec_lo, s4
+	.loc	1 13 27                         ; kernel.py:13:27
+	s_and_saveexec_b32 s4, s0
+	s_cbranch_execnz .LBB0_42
+.LBB0_34:
+	.loc	1 0 27                          ; kernel.py:0:27
+	s_or_b32 exec_lo, exec_lo, s4
+	.loc	1 13 27                         ; kernel.py:13:27
+	s_and_saveexec_b32 s0, s1
+	s_cbranch_execnz .LBB0_43
+.LBB0_35:
+	.loc	1 0 27                          ; kernel.py:0:27
+	s_or_b32 exec_lo, exec_lo, s0
+	.loc	1 13 27                         ; kernel.py:13:27
+	s_and_saveexec_b32 s0, s2
+	s_cbranch_execnz .LBB0_44
+.LBB0_36:
+	.loc	1 0 27                          ; kernel.py:0:27
+	s_or_b32 exec_lo, exec_lo, s0
+	.loc	1 13 27                         ; kernel.py:13:27
+	s_and_saveexec_b32 s0, s3
+	s_cbranch_execnz .LBB0_45
+.LBB0_37:
+	.loc	1 0 27                          ; kernel.py:0:27
+	s_or_b32 exec_lo, exec_lo, s0
+	.loc	1 13 27                         ; kernel.py:13:27
+	s_and_saveexec_b32 s0, s6
+	s_cbranch_execnz .LBB0_46
+.LBB0_38:
+	.loc	1 0 27                          ; kernel.py:0:27
+	s_or_b32 exec_lo, exec_lo, s0
+	.loc	1 13 27                         ; kernel.py:13:27
+	s_and_saveexec_b32 s0, s7
+	s_cbranch_execnz .LBB0_47
+.LBB0_39:
+	.loc	1 0 27                          ; kernel.py:0:27
+	s_or_b32 exec_lo, exec_lo, s0
+	.loc	1 13 27                         ; kernel.py:13:27
+	s_and_saveexec_b32 s0, s8
+	s_cbranch_execnz .LBB0_48
+.LBB0_40:
+	.loc	1 13 4                          ; kernel.py:13:4
+	s_endpgm
+.LBB0_41:
+	.loc	1 0 4                           ; kernel.py:0:4
+	s_waitcnt vmcnt(0)
+	v_add_f32_e32 v2, v15, v23
+	.loc	1 13 27                         ; kernel.py:13:27
+	global_store_dword v[0:1], v2, off
+	s_or_b32 exec_lo, exec_lo, s4
+	s_and_saveexec_b32 s4, s0
+	s_cbranch_execz .LBB0_34
+.LBB0_42:
+	.loc	1 13 31                         ; kernel.py:13:31
+	s_waitcnt vmcnt(0)
+	v_add_f32_e32 v2, v13, v21
+	.loc	1 13 27                         ; kernel.py:13:27
+	global_store_dword v[0:1], v2, off offset:512
+	s_or_b32 exec_lo, exec_lo, s4
+	s_and_saveexec_b32 s0, s1
+	s_cbranch_execz .LBB0_35
+.LBB0_43:
+	.loc	1 13 31                         ; kernel.py:13:31
+	s_waitcnt vmcnt(0)
+	v_add_f32_e32 v2, v17, v24
+	.loc	1 13 27                         ; kernel.py:13:27
+	global_store_dword v[0:1], v2, off offset:1024
+	s_or_b32 exec_lo, exec_lo, s0
+	s_and_saveexec_b32 s0, s2
+	s_cbranch_execz .LBB0_36
+.LBB0_44:
+	.loc	1 13 31                         ; kernel.py:13:31
+	s_waitcnt vmcnt(0)
+	v_add_f32_e32 v2, v14, v22
+	.loc	1 13 27                         ; kernel.py:13:27
+	global_store_dword v[0:1], v2, off offset:1536
+	s_or_b32 exec_lo, exec_lo, s0
+	s_and_saveexec_b32 s0, s3
+	s_cbranch_execz .LBB0_37
+.LBB0_45:
+	.loc	1 13 21                         ; kernel.py:13:21
+	v_add_co_u32 v0, vcc_lo, s12, v3
+	v_add_co_ci_u32_e64 v1, null, s13, v4, vcc_lo
+	.loc	1 13 31                         ; kernel.py:13:31
+	s_waitcnt vmcnt(0)
+	v_add_f32_e32 v2, v18, v25
+	.loc	1 13 27                         ; kernel.py:13:27
+	global_store_dword v[0:1], v2, off
+	s_or_b32 exec_lo, exec_lo, s0
+	s_and_saveexec_b32 s0, s6
+	s_cbranch_execz .LBB0_38
+.LBB0_46:
+	.loc	1 13 21                         ; kernel.py:13:21
+	v_add_co_u32 v0, vcc_lo, s12, v5
+	v_add_co_ci_u32_e64 v1, null, s13, v6, vcc_lo
+	.loc	1 13 31                         ; kernel.py:13:31
+	s_waitcnt vmcnt(0)
+	v_add_f32_e32 v2, v16, v11
+	.loc	1 13 27                         ; kernel.py:13:27
+	global_store_dword v[0:1], v2, off
+	s_or_b32 exec_lo, exec_lo, s0
+	s_and_saveexec_b32 s0, s7
+	s_cbranch_execz .LBB0_39
+.LBB0_47:
+	.loc	1 13 21                         ; kernel.py:13:21
+	v_add_co_u32 v0, vcc_lo, s12, v7
+	v_add_co_ci_u32_e64 v1, null, s13, v8, vcc_lo
+	.loc	1 13 31                         ; kernel.py:13:31
+	s_waitcnt vmcnt(0)
+	v_add_f32_e32 v2, v20, v26
+	.loc	1 13 27                         ; kernel.py:13:27
+	global_store_dword v[0:1], v2, off
+	s_or_b32 exec_lo, exec_lo, s0
+	s_and_saveexec_b32 s0, s8
+	s_cbranch_execz .LBB0_40
+.LBB0_48:
+	.loc	1 13 21                         ; kernel.py:13:21
+	v_add_co_u32 v0, vcc_lo, s12, v9
+	v_add_co_ci_u32_e64 v1, null, s13, v10, vcc_lo
+	.loc	1 13 31                         ; kernel.py:13:31
+	s_waitcnt vmcnt(0)
+	v_add_f32_e32 v2, v19, v12
+	.loc	1 13 27                         ; kernel.py:13:27
+	global_store_dword v[0:1], v2, off
+	.loc	1 13 4                          ; kernel.py:13:4
+	s_endpgm
+.Ltmp1:
+	.section	.rodata,"a",@progbits
+	.p2align	6, 0x0
+	.amdhsa_kernel add_kernel
+		.amdhsa_group_segment_fixed_size 0
+		.amdhsa_private_segment_fixed_size 0
+		.amdhsa_kernarg_size 48
+		.amdhsa_user_sgpr_count 6
+		.amdhsa_user_sgpr_private_segment_buffer 1
+		.amdhsa_user_sgpr_dispatch_ptr 0
+		.amdhsa_user_sgpr_queue_ptr 0
+		.amdhsa_user_sgpr_kernarg_segment_ptr 1
+		.amdhsa_user_sgpr_dispatch_id 0
+		.amdhsa_user_sgpr_flat_scratch_init 0
+		.amdhsa_user_sgpr_private_segment_size 0
+		.amdhsa_wavefront_size32 1
+		.amdhsa_uses_dynamic_stack 0
+		.amdhsa_system_sgpr_private_segment_wavefront_offset 0
+		.amdhsa_system_sgpr_workgroup_id_x 1
+		.amdhsa_system_sgpr_workgroup_id_y 0
+		.amdhsa_system_sgpr_workgroup_id_z 0
+		.amdhsa_system_sgpr_workgroup_info 0
+		.amdhsa_system_vgpr_workitem_id 0
+		.amdhsa_next_free_vgpr 29
+		.amdhsa_next_free_sgpr 16
+		.amdhsa_reserve_vcc 1
+		.amdhsa_reserve_flat_scratch 0
+		.amdhsa_float_round_mode_32 0
+		.amdhsa_float_round_mode_16_64 0
+		.amdhsa_float_denorm_mode_32 3
+		.amdhsa_float_denorm_mode_16_64 3
+		.amdhsa_dx10_clamp 1
+		.amdhsa_ieee_mode 1
+		.amdhsa_fp16_overflow 0
+		.amdhsa_workgroup_processor_mode 1
+		.amdhsa_memory_ordered 1
+		.amdhsa_forward_progress 1
+		.amdhsa_shared_vgpr_count 0
+		.amdhsa_exception_fp_ieee_invalid_op 0
+		.amdhsa_exception_fp_denorm_src 0
+		.amdhsa_exception_fp_ieee_div_zero 0
+		.amdhsa_exception_fp_ieee_overflow 0
+		.amdhsa_exception_fp_ieee_underflow 0
+		.amdhsa_exception_fp_ieee_inexact 0
+		.amdhsa_exception_int_div_zero 0
+	.end_amdhsa_kernel
+	.text
+.Lfunc_end0:
+	.size	add_kernel, .Lfunc_end0-add_kernel
+	.cfi_endproc
+                                        ; -- End function
+	.set add_kernel.num_vgpr, 29
+	.set add_kernel.num_agpr, 0
+	.set add_kernel.numbered_sgpr, 16
+	.set add_kernel.private_seg_size, 0
+	.set add_kernel.uses_vcc, 1
+	.set add_kernel.uses_flat_scratch, 0
+	.set add_kernel.has_dyn_sized_stack, 0
+	.set add_kernel.has_recursion, 0
+	.set add_kernel.has_indirect_call, 0
+	.section	.AMDGPU.csdata,"",@progbits
+; Kernel info:
+; codeLenInByte = 1172
+; TotalNumSgprs: 18
+; NumVgprs: 29
+; ScratchSize: 0
+; MemoryBound: 0
+; FloatMode: 240
+; IeeeMode: 1
+; LDSByteSize: 0 bytes/workgroup (compile time only)
+; SGPRBlocks: 2
+; VGPRBlocks: 3
+; NumSGPRsForWavesPerEU: 18
+; NumVGPRsForWavesPerEU: 29
+; Occupancy: 16
+; WaveLimiterHint : 0
+; COMPUTE_PGM_RSRC2:SCRATCH_EN: 0
+; COMPUTE_PGM_RSRC2:USER_SGPR: 6
+; COMPUTE_PGM_RSRC2:TRAP_HANDLER: 0
+; COMPUTE_PGM_RSRC2:TGID_X_EN: 1
+; COMPUTE_PGM_RSRC2:TGID_Y_EN: 0
+; COMPUTE_PGM_RSRC2:TGID_Z_EN: 0
+; COMPUTE_PGM_RSRC2:TIDIG_COMP_CNT: 0
+	.text
+	.p2alignl 6, 3214868480
+	.fill 48, 4, 3214868480
+	.section	.AMDGPU.gpr_maximums,"",@progbits
+	.set amdgpu.max_num_vgpr, 0
+	.set amdgpu.max_num_agpr, 0
+	.set amdgpu.max_num_sgpr, 0
+	.text
+	.section	.debug_abbrev,"",@progbits
+	.byte	1                               ; Abbreviation Code
+	.byte	17                              ; DW_TAG_compile_unit
+	.byte	0                               ; DW_CHILDREN_no
+	.byte	37                              ; DW_AT_producer
+	.byte	14                              ; DW_FORM_strp
+	.byte	19                              ; DW_AT_language
+	.byte	5                               ; DW_FORM_data2
+	.byte	3                               ; DW_AT_name
+	.byte	14                              ; DW_FORM_strp
+	.byte	16                              ; DW_AT_stmt_list
+	.byte	23                              ; DW_FORM_sec_offset
+	.byte	27                              ; DW_AT_comp_dir
+	.byte	14                              ; DW_FORM_strp
+	.byte	17                              ; DW_AT_low_pc
+	.byte	1                               ; DW_FORM_addr
+	.byte	18                              ; DW_AT_high_pc
+	.byte	6                               ; DW_FORM_data4
+	.byte	0                               ; EOM(1)
+	.byte	0                               ; EOM(2)
+	.byte	0                               ; EOM(3)
+	.section	.debug_info,"",@progbits
+.Lcu_begin0:
+	.long	.Ldebug_info_end0-.Ldebug_info_start0 ; Length of Unit
+.Ldebug_info_start0:
+	.short	4                               ; DWARF version number
+	.long	.debug_abbrev                   ; Offset Into Abbrev. Section
+	.byte	8                               ; Address Size (in bytes)
+	.byte	1                               ; Abbrev [1] 0xb:0x1f DW_TAG_compile_unit
+	.long	.Linfo_string0                  ; DW_AT_producer
+	.short	2                               ; DW_AT_language
+	.long	.Linfo_string1                  ; DW_AT_name
+	.long	.Lline_table_start0             ; DW_AT_stmt_list
+	.long	.Linfo_string2                  ; DW_AT_comp_dir
+	.quad	.Lfunc_begin0                   ; DW_AT_low_pc
+	.long	.Lfunc_end0-.Lfunc_begin0       ; DW_AT_high_pc
+.Ldebug_info_end0:
+	.section	.debug_str,"MS",@progbits,1
+.Linfo_string0:
+	.asciz	"triton"                        ; string offset=0
+.Linfo_string1:
+	.asciz	"kernel.py"                     ; string offset=7
+.Linfo_string2:
+	.asciz	"/home/zhuo/workspace/src/mori/demos/compiler/triton_compile_model/src" ; string offset=17
+	.section	".note.GNU-stack","",@progbits
+	.amdgpu_metadata
+---
+amdhsa.kernels:
+  - .args:
+      - .address_space:  global
+        .offset:         0
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  global
+        .offset:         8
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  global
+        .offset:         16
+        .size:           8
+        .value_kind:     global_buffer
+      - .offset:         24
+        .size:           4
+        .value_kind:     by_value
+      - .address_space:  global
+        .offset:         32
+        .size:           8
+        .value_kind:     global_buffer
+      - .address_space:  global
+        .offset:         40
+        .size:           8
+        .value_kind:     global_buffer
+    .group_segment_fixed_size: 0
+    .kernarg_segment_align: 8
+    .kernarg_segment_size: 48
+    .max_flat_workgroup_size: 128
+    .name:           add_kernel
+    .private_segment_fixed_size: 0
+    .sgpr_count:     18
+    .sgpr_spill_count: 0
+    .symbol:         add_kernel.kd
+    .uses_dynamic_stack: false
+    .vgpr_count:     29
+    .vgpr_spill_count: 0
+    .wavefront_size: 32
+    .workgroup_processor_mode: 1
+amdhsa.target:   amdgcn-amd-amdhsa--gfx1030
+amdhsa.version:
+  - 1
+  - 2
+...
+
+	.end_amdgpu_metadata
+	.section	.debug_line,"",@progbits
+.Lline_table_start0:
