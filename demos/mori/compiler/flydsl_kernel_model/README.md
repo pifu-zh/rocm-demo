@@ -50,9 +50,10 @@ GEMM 主体（`_gemm_a8w8_8wave.py` 8-wave fp8 schedule）是 **gfx950 专属**�
 - `import flydsl` ✓；`import flydsl.compiler` → **ModuleNotFoundError: torch**
   （`flydsl/compiler/jit_argument.py:12 import torch`——PointerJitArg/_LayoutPlan
   用 torch tensor 元数据）
-- 解除阻塞需 torch-ROCm（~2GB wheel，须与容器 ROCm 10.1 栈兼容——torch ROCm
-  wheel 自带捆绑 runtime，未验证与 10.1 的组合）——**阻塞如实标注**，解除后
-  跑 `src/flydsl_demo.hip.py`（scale+add kernel 演示已备）。
+- **阻塞已精确定位（2026-11-24 实测）**：装 torch 2.15.0+cu132（PyPI 清华镜像）
+  后 `import flydsl` / `flydsl.compiler` 全链成功 ✓，但启动路径
+  `torch.arange(device="cuda")` → "Found no NVIDIA driver"——**CUDA 变体 torch
+  无法驱动 AMD GPU**。解除阻塞需 torch-ROCm 构建（~2GB wheel）。演示代码就绪。
 
 ## 3. Hardware Matrix
 
