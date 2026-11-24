@@ -1,0 +1,21 @@
+-- HIP: Using hipcc from relative path: /opt/rocm/bin/hipcc
+-- HIP_PLATFORM using hip_HIPCONFIG_EXECUTABLE: amd
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/zhuo/workspace/src/mori/demos/runtime/wrap_safe_serial/build
+[1/2] Building HIP object CMakeFiles/wrap_safe_serial.dir/src/wrap_safe_serial.hip.o
+/home/zhuo/workspace/src/mori/demos/runtime/wrap_safe_serial/src/wrap_safe_serial.hip:171:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  171 |     hipFree(dMsn); hipFree(dOut);
+      |     ^~~~~~~~~~~~~
+/home/zhuo/workspace/src/mori/demos/runtime/wrap_safe_serial/src/wrap_safe_serial.hip:171:20: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  171 |     hipFree(dMsn); hipFree(dOut);
+      |                    ^~~~~~~~~~~~~
+2 warnings generated when compiling for gfx1030.
+/home/zhuo/workspace/src/mori/demos/runtime/wrap_safe_serial/src/wrap_safe_serial.hip:171:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  171 |     hipFree(dMsn); hipFree(dOut);
+      |     ^~~~~~~~~~~~~
+/home/zhuo/workspace/src/mori/demos/runtime/wrap_safe_serial/src/wrap_safe_serial.hip:171:20: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  171 |     hipFree(dMsn); hipFree(dOut);
+      |                    ^~~~~~~~~~~~~
+2 warnings generated when compiling for host.
+[2/2] Linking HIP executable wrap_safe_serial

@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.21)
+project(wrap_safe_serial LANGUAGES HIP CXX)
+find_package(HIP REQUIRED)
+add_executable(wrap_safe_serial src/wrap_safe_serial.hip)
+target_compile_options(wrap_safe_serial PRIVATE -O2)

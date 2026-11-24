@@ -1,0 +1,10 @@
+device=gfx1030 warpSize=32
+T1 raw fetch_max across wrap: counter=0xFFFFFFFF frozen=y（bug 形态实证）
+  T2 start=0xFFFFFF00: final=0x00000300 advanced=1024 (期望 1024，跨回绕序数差) -> OK
+  T2 start=0xFFFFFFF0: final=0x000003F0 advanced=1024 (期望 1024，跨回绕序数差) -> OK
+  T2 start=0x80000000: final=0x80000400 advanced=1024 (期望 1024，跨回绕序数差) -> OK
+  T2 start=0x00000000: final=0x00000400 advanced=1024 (期望 1024，跨回绕序数差) -> OK
+T2 AtomicMaxSerial wrap-safe (4 start points)              PASS
+T3 24-bit MSN rebuild across wrap: 6 words all-forward -> PASS
+T4 stress 64-thread wrap: advanced=2048 (期望 2048) -> PASS
+ALL PASS
