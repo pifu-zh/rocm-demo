@@ -1,0 +1,6 @@
+device=gfx1030 warpSize=32 CU=40
+agent scope: counter=1024000 (期望 1024000) -> PASS
+system scope: counter=1024000 (期望 1024000) -> PASS
+T3 throughput (gfx1030 单 GPU): agent=0.200ms system=0.200ms (差异 0.0%——mori 注释的 ~2µs 是 MI308X 多 XCD 架构，本机不预期)
+T4 agent store + fence_system -> D2H visible: val=0xCAFEBABE -> PASS
+ALL PASS

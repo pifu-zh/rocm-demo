@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.21)
+project(memory_ordering_scopes LANGUAGES HIP CXX)
+find_package(HIP REQUIRED)
+add_executable(memory_ordering_scopes src/memory_ordering_scopes.hip)
+target_compile_options(memory_ordering_scopes PRIVATE -O2)
