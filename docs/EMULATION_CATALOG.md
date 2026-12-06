@@ -14,7 +14,7 @@
 同上；E2M1 表解码 + RNE satfinite（aiter 侧 scalar `even_round_e2m1` quant_mxfp4.cu:45-79 是 aiter 自己的 emu；cuda-oxide fp8.rs:207-245 独立实现）；e8m0 = 2^(b−127)（aiter 无 codec，lab 补齐）。demo：demos/emulation/soft_fp4（HARDWARE_PASS + PERFORMANCE_MEASURED）。
 
 **E3. soft-TMA：gmem→LDS 深流水** [SIM]
-原功能：TMA/cp.async.bulk（bulk 异步搬运）。缺：RDNA2 无 TDM/异步拷贝。处理层：手写 kernel。路径：prologue 发 B×dwordx4 → 循环发下 B + `s_waitcnt vmcnt(B)` 部分排空 → ds_write_b128 进 LDS 双缓冲（XOR 换相）→ 消费。语义保证：15/15 配置正确性（原工程）+ 本 lab 32768 lane 位级。代价：收线 553 GB/s=96.1% 经验上限=91.4% of D2D（完美替代档）。demo：demos/emulation/soft_tma（C++ vmcnt inline asm 版，HARDWARE_PASS + PERFORMANCE_MEASURED，91.1% of ISA）+ ISA 参照 gpu/soft_tma_pipeline.s。
+原功能：TMA/cp.async.bulk（bulk 异步搬运）。缺：RDNA2 无 TDM/异步拷贝。处理层：手写 kernel。路径：prologue 发 B×dwordx4 → 循环发下 B + `s_waitcnt vmcnt(B)` 部分排空 → ds_write_b128 进 LDS 双缓冲（XOR 换相）→ 消费。语义保证：15/15 配置正确性（原工程）+ 本 lab 32768 lane 位级。代价：收线 553 GB/s=96.1% 经验上限=91.4% of D2D（完美替代档）。demo：**已移除**（2026-12-06 对抗审计：vmcnt 部分排空在该 demo 的极简消费端下对吞吐无可测贡献——"vmcnt(4)=承重"归因被消融证伪；另有教训：vmcnt 计数粒度是每波 VM 指令，老 demo 的 vmcnt(B) 与 vmcnt(0) 等价即源于此）。ISA 资产 gpu/soft_tma_pipeline.s 保留（toolchain 消费）；aiter 式原生 regime 转测（低 occupancy + 重消费端）进行中。
 
 **E4. 软 mbarrier** [SIM]
 原功能：Hopper mbarrier（相位/计数/expect_tx）。缺：RDNA2 无。路径：单 i64 LDS 状态机 `{pending|expected|phase}`（amdgcn.rs:947,1131）：arrive=原子减+末者翻相；test_wait=非阻塞谓词；**expect_tx 字节级不支持**（开放缺口，等价物=vmcnt 部分排空）。代价：462.9 ns/op = 7.8× s_barrier（延迟型，低于 60% 线如实披露）。demo：warp_sync.hpp（计划）。

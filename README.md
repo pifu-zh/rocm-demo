@@ -98,7 +98,6 @@ that a crashed holder's lock is broken and its work redone.
 
 | 类目 | Demo | 状态 |
 |---|---|---|
-| emulation | `demos/emulation/soft_tma` | HARDWARE_PASS + PERFORMANCE_MEASURED（C++ B=4 507.6 GB/s = 91.1% of ISA 参照） |
 | emulation | `demos/emulation/soft_fp8` | HARDWARE_PASS + PERFORMANCE_MEASURED（219,488 穷举 0 失败；流 477-533 GB/s） |
 | emulation | `demos/emulation/soft_fp4` | HARDWARE_PASS + PERFORMANCE_MEASURED（穷举 0 失败；MXFP4 SF 点积界内） |
 | emulation | `demos/emulation/warp_sync` | HARDWARE_PASS + PERFORMANCE_MEASURED（四原语 PASS；mbarrier 230.6 ns = 1.6× native） |
@@ -125,9 +124,11 @@ that a crashed holder's lock is broken and its work redone.
 | algorithm | `demos/algorithm/dsv4_dequant_gather_k` | REFERENCE_PASS（M4：DSV4 分页 K 记录反量化 gather——分支无 fp8×双 bias 256B 穷举 + e8m0 + 分页置换间接 + bf16 透传 779 checks；KV 双向补全） |
 | algorithm | `demos/algorithm/gated_rmsnorm_quant` | REFERENCE_PASS（M5：门控 RMSNorm + FP8 组量化——per-head/per-token 两种量化范围 + scale 布局 + 零守卫 + clamp 饱和 484 checks；shfl_xor 蝴蝶的阶段结构教训） |
 
-gpu/ 仍保留：`soft_tma_pipeline.s`（ISA 参照实现，被
-`demos/emulation/soft_tma` 消费）与 `toolchain.hip`（编译器接口探针 +
-实证发现）；构建走 `gpu/run_gfx1030.sh`。
+gpu/ 仍保留：`soft_tma_pipeline.s`（手写 ISA 资产，toolchain 探针消费）与
+`toolchain.hip`（编译器接口探针 + 实证发现）；构建走 `gpu/run_gfx1030.sh`。
+soft-TMA 线说明：寄存器中转版 demo 已于 2026-12-06 移除——对抗审计证明其
+"vmcnt 部分排空=承重指令"归因不成立（删除全部等待吞吐不变，见审计记录）；
+aiter 式软流水的原生 regime（低 occupancy + 重消费端）的转测件在建设中。
 
 ## gpu/ demos
 

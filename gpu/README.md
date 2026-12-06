@@ -21,18 +21,20 @@ docker run --rm --device=/dev/kfd --device=/dev/dri --group-add 44 --group-add 9
 
 | Demo | 展示的设计 | 验证方式 |
 |---|---|---|
-| `soft_tma_pipeline.s` | **手写 ISA 参照实现**（soft-TMA 软件流水：prologue 预取 4×dwordx4 + `vmcnt(4)` 部分排空 + `ds_write_b128` 进 LDS 双缓冲（s16 XOR 换相）+ 消费）；clang 汇编 → `hipModuleLoadData` → 启动 | 32768 lane 逐位对拍（max_abs=0）；作为 `demos/emulation/soft_tma` 的校准参照消费 |
+| `soft_tma_pipeline.s` | 手写 ISA 资产（soft-TMA 软件流水形态：prologue 预取 + `vmcnt` + `ds_write_b128` 双缓冲）；clang 汇编 → `hipModuleLoadData` | **无独立正确性护栏**（仅 toolchain 加载消费）。历史声明"32768 lane 逐位对拍"对应已退役代码；2026-12-06 对抗审计证实 vmcnt 部分排空在该形态下对吞吐无可测贡献（删除全部等待结果不变）——性能归因不成立，文件保留仅作 ISA 参考 |
 | `toolchain.hip` | hipRTC 运行时编译；`__builtin_amdgcn_ds_bpermute`；buffer_load→LDS 直通（ISA 版验证 + builtin 版如实报告错位） | 各子例自检 PASS |
 
 ## 谱系与口径
 
-soft_tma 是 cuda-oxide soft-TMA 研究线（2026-11-04 收线）的**教学重写版**，
-改编自已验证的 `lds_b4` 微基准 kernel（原工程
-`cuda-oxide/scripts/soft_tma_bench/`）。收线数字 553 GB/s = 经验上限
-575.5 GB/s 的 96.1% = D2D 参照的 91.4%（完美替代档）来自 8×255MiB 区域
-轮转 + 中位数协议；`soft_tma_pipeline.s` 的同族口径复跑（556.9 GB/s，
-2026-11-14）与 C++ 版逐级数字见
-`demos/emulation/soft_tma/results/RESULTS.md`。同基准复跑请用原工程。
+谱系：cuda-oxide soft-TMA 研究线（2026-11-04 收线，原工程
+`cuda-oxide/scripts/soft_tma_bench/` 毁于 10-19）曾以 8×255MiB 轮转 +
+中位数协议测得 lds_bN = 553 GB/s = 经验上限 96.1%（对照基线 plain1 464 =
+80.6%，深流水包整体 +19%）；`soft_tma_pipeline.s` 同族口径 556.9 GB/s
+（2026-11-14 复跑）。**归因警示（2026-12-06 对抗审计）**：收线数字是"深流水
+包整体 vs 串行基线"的差，`vmcnt` 部分排空的**孤立贡献从未被消融隔离**；
+lab 重写的 C++ demo（已移除）中该贡献实测为零。替代性主张（gfx1030 软方法
+达 96% 带宽上限）不受影响；aiter 式软流水在其原生 regime（低 occupancy +
+重消费端）的转测进行中。
 
 ## 实证发现（本轮新增，已写入 kernel 注释）
 

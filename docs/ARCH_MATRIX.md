@@ -43,7 +43,7 @@
 
 | 能力 | gfx1030 状态 | 证据 |
 |---|---|---|
-| ds_write/read_b128（16B LDS 向量） | ✅ 真机正确（推翻旧 b32 负探针） | substitution-catalogue §2.5 + soft_tma demo |
+| ds_write/read_b128（16B LDS 向量） | ✅ 真机正确（推翻旧 b32 负探针） | substitution-catalogue §2.5 + soft_tma 线实测（demo 已移除，归因警示见 gpu/README） |
 | buffer_load→LDS 直通（b32） | ✅ 硬件有；**builtin miscompile +32dword**（m0 折叠 vs 数组 LDS 128） | toolchain.hip 实证 |
 | 直通 LDS 单波约束 | ⚠ 双波共用 m0 → launch fault | toolchain 实证 |
 | s_waitcnt vmcnt 分裂域 | ✅ vmcnt=[3:0]+[15:14]（llvm-mc 30+ 探针） | lab gfx1030.md L3 |
