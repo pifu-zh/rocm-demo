@@ -61,8 +61,8 @@ reductions): Apache-2.0. Upstream licenses preserved per file.
 
 | 候选 | 行数 | 内容 | gfx1030 初筛 |
 |---|---|---|---|
-| `opus/opus.hpp` 设备半 | 大 | buffer 资源描述符/gemm/atomics DSL（host 半已在 opus_dsl_host） | 直通通道已实证可用；miscompile 触发面待测 |
-| `warp_sort.h` | 1896 | warp 级排序网络（DPP/bpermute 族） | DPP 类 RDNA2 原生，预期可跑 |
+| ~~`opus/opus.hpp` 设备半~~ | 4099 | buffer 资源描述符/gemm/atomics DSL（host 半已在 opus_dsl_host） | ✅ **已剥离**（随 warp_sort 依赖入库）→ `demos/hardware/warp_sort`（2026-12-06） |
+| ~~`warp_sort.h`~~ | 1896 | warp 级排序网络（DPP/bpermute 族） | ✅ **已剥离** → `demos/hardware/warp_sort`（2026-12-06） |
 | ~~`hip_reduce.h`~~ | 533 | DPP 归约树 | ✅ **已剥离** → `demos/hardware/dpp_reduce`（2026-12-06） |
 | `dpp_scan.h` | — | DPP 扫描原语 | 预期可跑 |
 | `quant.h` + `quant_amax_floor.h` + `mx_quant_utils.cuh` | 小 | 量化工具（core/hadamard_quant 语义来源） | 预期可跑 |
@@ -127,6 +127,7 @@ that a crashed holder's lock is broken and its work redone.
 
 | 类目 | Demo | 状态 |
 |---|---|---|
+| hardware | `demos/hardware/warp_sort` | SOURCE_VERIFIED + HARDWARE_PASS（aiter `warp_sort.h` + **opus 设备半** `opus.hpp`/`dtypes.hpp` **逐字剥离**（三文件 cmp 字节相同）@ 1eab5ae12：全波 bitonic 降序排序 32/32 lane 位级 + `warp_cumsum` inclusive 32/32；升序期望负对照全 lane 不同 → 方向实证） |
 | hardware | `demos/hardware/dpp_reduce` | SOURCE_VERIFIED + HARDWARE_PASS（aiter `hip_reduce.h` **逐字剥离** @ 1eab5ae12：DPP 波内归约树非 GFX9 分支 + multithread_reduce 4 线程/行——全波 Sum/Max、行内 ArgMin/ArgMax/Min/Max 位级全对；ArgMax 平局低 key 与负对照翻转期望双向实证） |
 | emulation | `demos/emulation/lds_async` | SOURCE_VERIFIED + HARDWARE_PASS（aiter `op_lds.hpp` **逐字剥离**（cmp 字节相同）@ 1eab5ae12：buffer_load→LDS 零 VGPR 直通 + fence/barrier 异步纪律——wave64 下 2048/2048 槽位级 ×3 全对；无 fence 负对照 10/10 陈旧 → fence 承重；7.2 的 builtin miscompile 在动态共享基址用法下不触发） |
 | emulation | `demos/emulation/soft_fp8` | HARDWARE_PASS + PERFORMANCE_MEASURED（219,488 穷举 0 失败；流 477-533 GB/s） |
