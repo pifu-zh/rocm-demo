@@ -1,17 +1,22 @@
-# rocm-demo — AITER Lab
+# rocm-demo — aiter 模块剥离仓库
 
-Design harvest from [ROCm/aiter](https://github.com/ROCm/aiter) — the
-borrowable designs of an inference operator library, extracted as
-self-contained, verified demos. Part of the cuda-oxide adapt-rocm research
-line (Rust GPU toolchain on RX 6950 XT / gfx1030, RDNA2).
+**仓库定位（2026-12-06 定案，取代 11-13 的 demo 实验室定位）**：把
+[ROCm/aiter](https://github.com/ROCm/aiter) 里值得收编的模块**逐字剥离**进本仓库，
+隔离验证后长期保存——不做改写式重建（改写会催生"徒有其形"的赝品：11-24 对抗
+审计证明重写版 soft_tma 的核心机制归因不成立，已删除；同期 5 处 CONFIRMED-PROBLEM
+全部是"重写/简化"一族的病）。范本 = `demos/emulation/lds_async/`。
 
-This repo doubles as the **AITER Lab** (charter 2026-11-13): systematic
-dissection of aiter's algorithms / compiler machinery / hardware mechanisms
-/ software-emulation paths, re-implemented as independent minimal demos
-under `demos/<category>/<concept>/` with per-demo build, tests, inspection
-artifacts, hardware matrix and recorded verification levels
-(SOURCE_VERIFIED → REFERENCE_PASS → STATIC_ANALYSIS_PASS → COMPILE_PASS →
-HARDWARE_PASS → PERFORMANCE_MEASURED).
+## 剥离协议（每个剥离模块必须齐全）
+
+1. **逐字拷贝**：`cmp` 字节相同，README 写明上游路径 + pin commit + License 原文保留
+2. **最小 stub**：只补 include 路径依赖，不替模块做决定（见 lds_async 的空 params.hpp）
+3. **驱动**：按上游编排顺序使用模块（不发明新形状），输出与宿主独立模型位级对比
+4. **负对照**：拆掉模块的关键机制（fence/barrier/等待）后驱动必须可观测地坏
+5. **移植性注记**：wave 宽度需求、arch-guard、已知 miscompile 与触发条件
+
+历史产物（改写式参考件）保留在下文分类账中，作对照参考；新增剥离一律按本协议。
+AITER Lab 的验证等级词汇（SOURCE_VERIFIED→…→HARDWARE_PASS→PERFORMANCE_MEASURED）
+继续沿用。
 
 Knowledge map (Milestone 1, aiter @ `1eab5ae12`):
 
@@ -42,6 +47,30 @@ Upstream pin: aiter @ `1eab5ae12c93af3c8c660202d9a413f637c2f011`
 (shallow clone, 2026-11-09). aiter's MIT license text:
 `LICENSES/MIT.txt`. New glue (tests, harness, build files, design
 reductions): Apache-2.0. Upstream licenses preserved per file.
+
+## 谱系分类账（2026-12-06 按新定位清算）
+
+| 类别 | 内容 | 处置 |
+|---|---|---|
+| **逐字剥离**（新定位的正形） | `demos/emulation/lds_async`（op_lds.hpp 全文件，位级验证+负对照）| 持续按协议新增 |
+| **近似剥离** | `demos/compiler/opus_dsl_host`（vendor/opus_host_slice.hpp，opus 设备无关半）；`demos/mori/*`（mori demo 镜像 20 个，非模块级） | 保留；opus 设备半是头号候选 |
+| **改写参考件** | `core/`（aiter_ref 10 模块）、`design/`、M2-M6 的 host-reference demos | 保留作对照参考；审计确认其中 5 处"声称>证明"（清单见 docs/archaeology 与 12-06 判词），引用其结论须先看该清单 |
+| **已退役** | 寄存器中转版 soft_tma（归因证伪）、旧 toy gpu demos | — |
+
+## 剥离路线图（include/ 自足头文件，gfx1030 可运行性初筛）
+
+| 候选 | 行数 | 内容 | gfx1030 初筛 |
+|---|---|---|---|
+| `opus/opus.hpp` 设备半 | 大 | buffer 资源描述符/gemm/atomics DSL（host 半已在 opus_dsl_host） | 直通通道已实证可用；miscompile 触发面待测 |
+| `warp_sort.h` | 1896 | warp 级排序网络（DPP/bpermute 族） | DPP 类 RDNA2 原生，预期可跑 |
+| `hip_reduce.h` | 533 | DPP 归约树（core/topk_softmax 的语义来源） | 同上，且已有改写版可交叉对拍 |
+| `dpp_scan.h` | — | DPP 扫描原语 | 预期可跑 |
+| `quant.h` + `quant_amax_floor.h` + `mx_quant_utils.cuh` | 小 | 量化工具（core/hadamard_quant 语义来源） | 预期可跑 |
+| `aiter_hip_common.h` | 732 | 通用工具（V# 构造等） | 预期可跑 |
+| `aiter_dispatch.h` | 437 | 宿主分发（design/dispatch 的上游） | host 层 |
+| `topk_plain.h` / `topk_fp32_key.h` | — | topk 家族 | 待查 MFMA/架构 guard |
+| `custom_all_reduce.cuh` | — | all-reduce | 多卡 API 面，单卡可验部分 |
+| `fmha_*_opus_kernel.hpp` / `moe_sorting_opus.h` | 1117+/3798 | MFMA/CDNA 主战场 | **gfx1030 硬墙**（MFMA 缺），只能 SOURCE_VERIFIED 层剥离 |
 
 ## core/ modules
 
