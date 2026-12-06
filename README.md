@@ -98,6 +98,7 @@ that a crashed holder's lock is broken and its work redone.
 
 | 类目 | Demo | 状态 |
 |---|---|---|
+| emulation | `demos/emulation/lds_async` | SOURCE_VERIFIED + HARDWARE_PASS（aiter `op_lds.hpp` **逐字剥离**（cmp 字节相同）@ 1eab5ae12：buffer_load→LDS 零 VGPR 直通 + fence/barrier 异步纪律——wave64 下 2048/2048 槽位级 ×3 全对；无 fence 负对照 10/10 陈旧 → fence 承重；7.2 的 builtin miscompile 在动态共享基址用法下不触发） |
 | emulation | `demos/emulation/soft_fp8` | HARDWARE_PASS + PERFORMANCE_MEASURED（219,488 穷举 0 失败；流 477-533 GB/s） |
 | emulation | `demos/emulation/soft_fp4` | HARDWARE_PASS + PERFORMANCE_MEASURED（穷举 0 失败；MXFP4 SF 点积界内） |
 | emulation | `demos/emulation/warp_sync` | HARDWARE_PASS + PERFORMANCE_MEASURED（四原语 PASS；mbarrier 230.6 ns = 1.6× native） |
