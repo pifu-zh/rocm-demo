@@ -1,0 +1,6 @@
+L2 l2_rocdl_intrinsic ISA evidence:
+1
+L3 l3_mlir_inline_asm ISA evidence (hand-injected asm):
+	;;#ASMSTART
+	v_med3_f32 v1, v1, v2, v3;
+	;;#ASMEND
