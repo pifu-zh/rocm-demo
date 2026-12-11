@@ -1,0 +1,13 @@
+device: AMD Radeon RX 6950 XT (40 CUs)
+shape: M=4096 N=4096 K=64 ranks=4 C=67MB epilogue traffic 201MB
+  gemm only                 0.459 ms   (67 MB traffic,   146 GB/s)
+  scatter only              0.723 ms   (268 MB traffic,   371 GB/s)
+  UNFUSED gemm+scatter      1.154 ms   (268 MB traffic,   233 GB/s)
+  FUSED (1 kernel)          0.611 ms   (268 MB traffic,   439 GB/s)
+bit-exact fused==unfused==ranks: PASS
+misroute control (rank2 shifted +1 row): CAUGHT by checker
+
+summary: unfused 1.154 ms, fused 0.611 ms -> fusion gain 88.8%
+         components: gemm 0.459 + scatter 0.723 = 1.181 ms (serial ideal)
+         fused/ideal-component-sum: 93.4%
+fused_gemm probe: PASS
