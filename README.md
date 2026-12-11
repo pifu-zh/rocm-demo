@@ -65,7 +65,7 @@ reductions): Apache-2.0. Upstream licenses preserved per file.
 | ~~`warp_sort.h`~~ | 1896 | warp 级排序网络（DPP/bpermute 族） | ✅ **已剥离** → `demos/hardware/warp_sort`（2026-12-06） |
 | ~~`hip_reduce.h`~~ | 533 | DPP 归约树 | ✅ **已剥离** → `demos/hardware/dpp_reduce`（2026-12-06） |
 | ~~`dpp_scan.h`~~ | 52 | DPP 扫描原语 | ✅ **已剥离** → `demos/hardware/dpp_scan`（2026-12-11；默认 16-lane 面 gfx1030 干净，<8>/wave 两形态分别为错值/编译阻断） |
-| `quant.h` + `quant_amax_floor.h` + `mx_quant_utils.cuh` | 小 | 量化工具（core/hadamard_quant 语义来源） | 预期可跑 |
+| `quant_amax_floor.h` + `mx_quant_utils.h` | 266 | 量化工具（E8M0 舍入/地板；core/hadamard_quant 语义来源） | ✅ **已剥离** → `demos/emulation/mx_scale_round`（2026-12-11；`quant.h` 因 aiter_tensor.h 依赖链暂缓） |
 | `aiter_hip_common.h` | 732 | 通用工具（V# 构造等） | 预期可跑 |
 | `aiter_dispatch.h` | 437 | 宿主分发（design/dispatch 的上游） | host 层 |
 | `topk_plain.h` / `topk_fp32_key.h` | — | topk 家族 | 待查 MFMA/架构 guard |
@@ -131,6 +131,7 @@ that a crashed holder's lock is broken and its work redone.
 | hardware | `demos/hardware/warp_sort` | SOURCE_VERIFIED + HARDWARE_PASS（aiter `warp_sort.h` + **opus 设备半** `opus.hpp`/`dtypes.hpp` **逐字剥离**（三文件 cmp 字节相同）@ 1eab5ae12：全波 bitonic 降序排序 32/32 lane 位级 + `warp_cumsum` inclusive 32/32；升序期望负对照全 lane 不同 → 方向实证） |
 | hardware | `demos/hardware/dpp_reduce` | SOURCE_VERIFIED + HARDWARE_PASS（aiter `hip_reduce.h` **逐字剥离** @ 1eab5ae12：DPP 波内归约树非 GFX9 分支 + multithread_reduce 4 线程/行——全波 Sum/Max、行内 ArgMin/ArgMax/Min/Max 位级全对；ArgMax 平局低 key 与负对照翻转期望双向实证） |
 | emulation | `demos/emulation/lds_async` | SOURCE_VERIFIED + HARDWARE_PASS（aiter `op_lds.hpp` **逐字剥离**（cmp 字节相同）@ 1eab5ae12：buffer_load→LDS 零 VGPR 直通 + fence/barrier 异步纪律——wave64 下 2048/2048 槽位级 ×3 全对；无 fence 负对照 10/10 陈旧 → fence 承重；7.2 的 builtin miscompile 在动态共享基址用法下不触发） |
+| emulation | `demos/emulation/mx_scale_round` | SOURCE_VERIFIED + HARDWARE_PASS（aiter `mx_quant_utils.h`+`quant_amax_floor.h` **逐字剥离** @ 1eab5ae12：E8M0 四舍入模式 × 三 dtype 49152 案例位级零 mismatch；`inv_scale()` 256 字节文档声明精确证实（仅 byte 254 subnormal 冲零）；shuffle 索引双射） |
 | emulation | `demos/emulation/soft_fp8` | HARDWARE_PASS + PERFORMANCE_MEASURED（219,488 穷举 0 失败；流 477-533 GB/s） |
 | emulation | `demos/emulation/soft_fp4` | HARDWARE_PASS + PERFORMANCE_MEASURED（穷举 0 失败；MXFP4 SF 点积界内） |
 | emulation | `demos/emulation/warp_sync` | HARDWARE_PASS + PERFORMANCE_MEASURED（四原语 PASS；mbarrier 230.6 ns = 1.6× native） |
