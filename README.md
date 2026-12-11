@@ -70,7 +70,7 @@ reductions): Apache-2.0. Upstream licenses preserved per file.
 | ~~`aiter_dispatch.h`~~（+aiter_enum.h） | 437+103 | 宿主分发宏族（design/dispatch 的上游） | ✅ **已剥离** → `demos/algorithm/aiter_dispatch`（2026-12-11） |
 | `topk_fp32_key.h` | 120 | fp32 排序键映射 | ✅ **已剥离** → `demos/algorithm/topk_fp32_key`（2026-12-11） |
 | ~~`topk_plain.h`~~ | 52 | 纯启动 API 声明（实现在别处） | 头文件本体无独立实现可验证——剥离价值低，随 kernel 剥离再定 |
-| `custom_all_reduce.cuh` | — | all-reduce | 多卡 API 面，单卡可验部分 |
+| ~~`custom_all_reduce.cuh`~~ | 6862 | 多卡 all-reduce 全家 | ✅ **已剥离** → `demos/hardware/custom_all_reduce`（2026-12-11；COMPILE_BLOCKED：ROCm 10.1 头缺 CU_POINTER_ATTRIBUTE_RANGE_START_ADDR，运行时需 ≥2 GPU） |
 | `fmha_*_opus_kernel.hpp` / `moe_sorting_opus.h` | 1117+/3798 | MFMA/CDNA 主战场 | **gfx1030 硬墙**（MFMA 缺），只能 SOURCE_VERIFIED 层剥离 |
 
 ## core/ modules
@@ -128,6 +128,7 @@ that a crashed holder's lock is broken and its work redone.
 
 | 类目 | Demo | 状态 |
 |---|---|---|
+| hardware | `demos/hardware/custom_all_reduce` | SOURCE_VERIFIED + **COMPILE_BLOCKED**（aiter `custom_all_reduce.cuh` 6862 行 + 全依赖闭包 11 文件**逐字剥离** @ 1eab5ae12：`CU_POINTER_ATTRIBUTE_RANGE_START_ADDR` 不存在于 ROCm 10.1 头文件（新版 HIP/CUDA 环境），verifier 脚本可执行记录阻断；多卡 IPC 运行时需 ≥2 GPU，单卡欠账注明） |
 | hardware | `demos/hardware/aiter_common` | SOURCE_VERIFIED + HARDWARE_PASS（aiter 公共头链 `aiter_hip_common.h`+`aiter_enum.h`+`aiter_logger.h`+`ck_tile_shim.h` 共 3340 行**逐字剥离** @ 1eab5ae12：device WARP_SIZE=32（excerpt stub 预言对真模块验证）、host arch/CU/fp8-ocp 探测、Guard 双模 + logger env 级别全对） |
 | hardware | `demos/hardware/dpp_scan` | SOURCE_VERIFIED + HARDWARE_PASS（默认 16-lane 面）（aiter `dpp_scan.h` **逐字剥离** @ 1eab5ae12 + 三层移植性判定：默认 16-lane 行扫描位级干净（上游 5 处调用全此形态）；`<8>` 实例化在 RDNA2 DPP bank_mask 下静默错值；wave 全宽 row_bcast 编译期阻断——GCN 形模块的 RDNA2 移植雷区实证） |
 | hardware | `demos/hardware/warp_sort` | SOURCE_VERIFIED + HARDWARE_PASS（aiter `warp_sort.h` + **opus 设备半** `opus.hpp`/`dtypes.hpp` **逐字剥离**（三文件 cmp 字节相同）@ 1eab5ae12：全波 bitonic 降序排序 32/32 lane 位级 + `warp_cumsum` inclusive 32/32；升序期望负对照全 lane 不同 → 方向实证） |
