@@ -66,7 +66,7 @@ reductions): Apache-2.0. Upstream licenses preserved per file.
 | ~~`hip_reduce.h`~~ | 533 | DPP 归约树 | ✅ **已剥离** → `demos/hardware/dpp_reduce`（2026-12-06） |
 | ~~`dpp_scan.h`~~ | 52 | DPP 扫描原语 | ✅ **已剥离** → `demos/hardware/dpp_scan`（2026-12-11；默认 16-lane 面 gfx1030 干净，<8>/wave 两形态分别为错值/编译阻断） |
 | `quant_amax_floor.h` + `mx_quant_utils.h` | 266 | 量化工具（E8M0 舍入/地板；core/hadamard_quant 语义来源） | ✅ **已剥离** → `demos/emulation/mx_scale_round`（2026-12-11；`quant.h` 因 aiter_tensor.h 依赖链暂缓） |
-| `aiter_hip_common.h` | 732 | 通用工具（V# 构造等） | 预期可跑 |
+| ~~`aiter_hip_common.h`~~（+enum+logger+shim 链） | 732+2711 | 公共底座（WARP_SIZE/AITER_CHECK/logger/shim） | ✅ **已剥离** → `demos/hardware/aiter_common`（2026-12-11，excerpt stub 已被真模块取代） |
 | ~~`aiter_dispatch.h`~~（+aiter_enum.h） | 437+103 | 宿主分发宏族（design/dispatch 的上游） | ✅ **已剥离** → `demos/algorithm/aiter_dispatch`（2026-12-11） |
 | `topk_fp32_key.h` | 120 | fp32 排序键映射 | ✅ **已剥离** → `demos/algorithm/topk_fp32_key`（2026-12-11） |
 | ~~`topk_plain.h`~~ | 52 | 纯启动 API 声明（实现在别处） | 头文件本体无独立实现可验证——剥离价值低，随 kernel 剥离再定 |
@@ -128,6 +128,7 @@ that a crashed holder's lock is broken and its work redone.
 
 | 类目 | Demo | 状态 |
 |---|---|---|
+| hardware | `demos/hardware/aiter_common` | SOURCE_VERIFIED + HARDWARE_PASS（aiter 公共头链 `aiter_hip_common.h`+`aiter_enum.h`+`aiter_logger.h`+`ck_tile_shim.h` 共 3340 行**逐字剥离** @ 1eab5ae12：device WARP_SIZE=32（excerpt stub 预言对真模块验证）、host arch/CU/fp8-ocp 探测、Guard 双模 + logger env 级别全对） |
 | hardware | `demos/hardware/dpp_scan` | SOURCE_VERIFIED + HARDWARE_PASS（默认 16-lane 面）（aiter `dpp_scan.h` **逐字剥离** @ 1eab5ae12 + 三层移植性判定：默认 16-lane 行扫描位级干净（上游 5 处调用全此形态）；`<8>` 实例化在 RDNA2 DPP bank_mask 下静默错值；wave 全宽 row_bcast 编译期阻断——GCN 形模块的 RDNA2 移植雷区实证） |
 | hardware | `demos/hardware/warp_sort` | SOURCE_VERIFIED + HARDWARE_PASS（aiter `warp_sort.h` + **opus 设备半** `opus.hpp`/`dtypes.hpp` **逐字剥离**（三文件 cmp 字节相同）@ 1eab5ae12：全波 bitonic 降序排序 32/32 lane 位级 + `warp_cumsum` inclusive 32/32；升序期望负对照全 lane 不同 → 方向实证） |
 | hardware | `demos/hardware/dpp_reduce` | SOURCE_VERIFIED + HARDWARE_PASS（aiter `hip_reduce.h` **逐字剥离** @ 1eab5ae12：DPP 波内归约树非 GFX9 分支 + multithread_reduce 4 线程/行——全波 Sum/Max、行内 ArgMin/ArgMax/Min/Max 位级全对；ArgMax 平局低 key 与负对照翻转期望双向实证） |
