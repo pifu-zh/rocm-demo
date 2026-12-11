@@ -1,7 +1,7 @@
-# flydsl_kernel_model — FlyDSL 编程模型与代码生成（§2，SOURCE_VERIFIED）
+# flydsl_kernel_model — FlyDSL 编程模型与代码生成（§2，HARDWARE_PASS）
 
-**类目**: compiler ｜ **验证等级**: `SOURCE_VERIFIED`（编程模型考古完成 + 容器内
-flydsl 0.5.4 安装取证；**启动执行被 torch 依赖阻塞**——如实标注）
+**类目**: compiler ｜ **验证等级**: `HARDWARE_PASS`（flyc.kernel 基础形态 gfx1030
+实跑通过 + 真机 ISA；GEMM 主体 gfx950 专属仍未动，其考古为 SOURCE_VERIFIED）
 **上游对应**: `python/mori/ops/gemm_ar/kernels_sdma.py` @ `c5bdc391`
 
 ## 1. 编程模型考古（SOURCE_VERIFIED）
@@ -44,21 +44,59 @@ GEMM 主体（`_gemm_a8w8_8wave.py` 8-wave fp8 schedule）是 **gfx950 专属**�
 `requirements-build.txt:9-12` 记录了 "flydsl backend" 依赖 cco Cython 扩展的
 构建耦合。
 
-## 2. 安装与阻塞取证（容器内实测 2026-11-23/24）
+## 2. 安装与阻塞取证（2026-11-23/24）→ 阻塞被推翻（2026-12-12 实测）
 
 - `pip install flydsl`（PyPI，cp312 manylinux wheel）→ **flydsl 0.5.4 可装**
 - `import flydsl` ✓；`import flydsl.compiler` → **ModuleNotFoundError: torch**
-  （`flydsl/compiler/jit_argument.py:12 import torch`——PointerJitArg/_LayoutPlan
-  用 torch tensor 元数据）
-- **阻塞已精确定位（2026-11-24 实测）**：装 torch 2.15.0+cu132（PyPI 清华镜像）
-  后 `import flydsl` / `flydsl.compiler` 全链成功 ✓，但启动路径
-  `torch.arange(device="cuda")` → "Found no NVIDIA driver"——**CUDA 变体 torch
-  无法驱动 AMD GPU**。解除阻塞需 torch-ROCm 构建（~2GB wheel）。演示代码就绪。
+  （`flydsl/compiler/jit_argument.py:12 import torch`）
+- 装 torch 2.15.0+cu132 后 import 全链成功，但 `torch.arange(device="cuda")` →
+  "Found no NVIDIA driver"——CUDA 变体 torch 驱不动 AMD GPU。**当时据此判为
+  "启动被 torch 阻塞，解锁需 ~2GB torch-ROCm wheel"。这个推断是错的。**
+- **2026-12-12 源码取证推翻阻塞判断**：
+  - arch 检测首选 `rocm_agent_enumerator`/`rocminfo`（`runtime/device.py`，
+    Linux 路径 torch 只是末位 fallback），**不碰 torch**；本机检出 gfx1030/warp32
+  - 运行时自带 ctypes HIP 绑定（`runtime/device_runtime/rocm.py` →
+    `libamdhip64.so`），启动不经过 torch
+  - 参数协议有原生指针直通道 **`flyc.from_c_void_p(element_type, ptr)`**
+    （PointerJitArg；mori 上游传 Int64 句柄走的就是这条路），DLPack/torch.Tensor
+    只是可选适配器
+  - torch 的实际地位：import 门（任意变体均可）+ torch.Tensor 参数适配器 +
+    可选 autotune。**GPU 路径可以完全 torch-free，零额外下载**
+
+### 0.5.4 API 契约（实跑钉死，每条都走过弯路）
+
+- `@flyc.kernel` 产物**不能 `[grid, block]` 下标启动**（demo 草稿那么写是从未
+  跑过的想当然）——必须在 `@flyc.jit` 启动器里调用，返回 KernelLauncher 再
+  `.launch(grid=, block=)`，由 `flyc.compile(launcher, *args)` 编译+首启并返回
+  CompiledFunction（~5µs 快路径重启，已验证第二次启动同样数据正确）
+- 指针参数下标语义：`dst[i]` 是 **load**（解引用），`dst[i] = v` 才是 store
+  （`expr/typing.py`: `__getitem__ = (self+off).load()`）
+- **手造 DLPack capsule 喂 DLTensorAdaptor 段错误**（含真 deleter 也一样）——
+  torch 适配器才是它实测过的路径，别绕 from_c_void_p（诚实负结果）
+- `LD_LIBRARY_PATH` 需含 `/opt/rocm/lib`（libamdhip64.so 不在默认加载路径）
+- 内核缓存是**内容寻址**：`~/.flydsl/cache/<launcher>/<sha256>.pkl`（1985B，
+  只存元数据；code object 在进程内）——与 jit_content_cache 同族模式
+- 全阶段 IR 落盘：`FLYDSL_DUMP_IR=1 FLYDSL_DUMP_DIR=<dir>` → 17 阶段
+  `00_origin.mlir … 16_llvm_ir.ll, 17_final_isa.s`
 
 ## 3. Hardware Matrix
 
-FlyDSL GEMM 主体 gfx950 专属；flyc.kernel 基础形态理论上 arch 无关（未验证）。
+- **flyc.kernel 基础形态：gfx1030 实跑通过（HARDWARE_PASS）**——"理论 arch 无关"
+  已升级为验证事实；RDNA2 上无任何 arch 拒绝
+- FlyDSL GEMM 主体仍为 gfx950 专属（本次未动）
 
 ## 4. Execution Result
 
-未执行（torch 阻塞）。`src/flydsl_demo.hip.py` 为就绪的演示代码。
+`src/flydsl_probe.py`（torch-free 探针）：scale_add 4 blocks×256 threads，
+ctypes 直配设备内存 + from_c_void_p 原生指针参数，编译+首启+fast-path 重启
+两轮，**1024/1024 位级一致 → PASS**（`results/run_gfx1030.log`）。
+
+ISA 证据（`results/isa/`，FLYDSL_DUMP_IR 产物精选）：
+- `scale_add.gfx1030.s`：`.amdgcn_target "amdgcn-amd-amdhsa-unknown-gfx1030"`、
+  `.amdhsa_code_object_version 6`、`scale_add`/`scale_add.kd` 符号；LLD 24.0.0 链接
+- 编译器细节：`bid*256+tid` 被折叠成单条 `v_lshl_or_b32 v0, s6, 8, v0`——
+  编译器证明了 `tid<256` 时 OR==ADD（索引融合指令）
+- `scale_add.origin.mlir` / `scale_add.llvm_ir.ll`：管道首末形态对照
+
+复现：`docker exec gfx-m1 bash <repo>/demos/mori/compiler/flydsl_kernel_model/scripts/build_run.sh`
+（退出码完整性：probe 汇总 fail 计数 sys.exit；脚本 set -euo pipefail）。

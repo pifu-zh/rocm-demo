@@ -1,5 +1,9 @@
 # flydsl_demo.py — FlyDSL 编程模型与代码生成复现（§2 "FlyDSL 的编程模型与代码生成"）
 #
+# 【2026-12-12 状态】本文件是阻塞期的 torch 路草稿，从未执行成功；其中的
+# `kernel[grid, block]` 下标启动形式在 flydsl 0.5.4 里并不存在。验证过的实跑
+# 版本是 src/flydsl_probe.py（torch-free，HARDWARE_PASS），API 契约以其注释为准。
+#
 # 上游出处: ROCm/mori @ c5bdc391
 #   - python/mori/ops/gemm_ar/kernels_sdma.py:346 @flyc.kernel(name=..., known_block_size=...)
 #     Python 函数 → GPU kernel；fx 表达式系统 + const_expr 编译期分支
