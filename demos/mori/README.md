@@ -30,6 +30,7 @@ mori 技术解剖与独立复现工程（mori Lab）产出的独立 Demo。上�
 | `fat_binary` | 单源多架构 fat binary（B-04）：gfx1030+gfx908 双 target bundle 取证+切片实跑；C++ mangled vs Triton extern-C 命名 ABI 观察 | HARDWARE_PASS |
 | `shmem_bitcode_pipeline` | shmem 设备 bitcode 流水线（B-08）：emit-llvm→llvm-link→lifetime-strip→符号验证→ISA 逐指令等价；clang24 lifetime 消失/Triton 消费阻断取证 | STATIC_ANALYSIS_PASS + HARDWARE_PASS(源级语义) |
 | `triton_compile_model` | Triton 编译模型（§2）：TTIR→TTGIR→LLIR→ISA→HSACO 全阶段落盘 + hipModule 消费实跑；**上游 triton 3.9 已放弃 RDNA2 的取证**（3.5.1+rocm7.2 可用） | HARDWARE_PASS + STATIC_ANALYSIS_PASS |
+| `flydsl_kernel_model` | FlyDSL 编程模型（§2，MORI-FUSED GEMM+通信融合栈）：`@flyc.kernel(name, known_block_size)`、`const_expr` 编译期分支、ROCDL 内在穿透（`fx.rocdl.ds_bpermute`）、cco 设备层（DevComm/CachedWindow/sdma.put/CoopScope）、分桶 JIT（按 N,K,M bucket 缓存变体） | SOURCE_VERIFIED（启动执行被 torch 依赖阻塞，如实标注） |
 
 ### emulation/
 | Demo | 原理 | 等级 |
