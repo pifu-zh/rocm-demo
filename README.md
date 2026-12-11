@@ -67,7 +67,7 @@ reductions): Apache-2.0. Upstream licenses preserved per file.
 | ~~`dpp_scan.h`~~ | 52 | DPP 扫描原语 | ✅ **已剥离** → `demos/hardware/dpp_scan`（2026-12-11；默认 16-lane 面 gfx1030 干净，<8>/wave 两形态分别为错值/编译阻断） |
 | `quant_amax_floor.h` + `mx_quant_utils.h` | 266 | 量化工具（E8M0 舍入/地板；core/hadamard_quant 语义来源） | ✅ **已剥离** → `demos/emulation/mx_scale_round`（2026-12-11；`quant.h` 因 aiter_tensor.h 依赖链暂缓） |
 | `aiter_hip_common.h` | 732 | 通用工具（V# 构造等） | 预期可跑 |
-| `aiter_dispatch.h` | 437 | 宿主分发（design/dispatch 的上游） | host 层 |
+| ~~`aiter_dispatch.h`~~（+aiter_enum.h） | 437+103 | 宿主分发宏族（design/dispatch 的上游） | ✅ **已剥离** → `demos/algorithm/aiter_dispatch`（2026-12-11） |
 | `topk_fp32_key.h` | 120 | fp32 排序键映射 | ✅ **已剥离** → `demos/algorithm/topk_fp32_key`（2026-12-11） |
 | ~~`topk_plain.h`~~ | 52 | 纯启动 API 声明（实现在别处） | 头文件本体无独立实现可验证——剥离价值低，随 kernel 剥离再定 |
 | `custom_all_reduce.cuh` | — | all-reduce | 多卡 API 面，单卡可验部分 |
@@ -155,6 +155,7 @@ that a crashed holder's lock is broken and its work redone.
 | algorithm | `demos/algorithm/causal_conv1d_update` | REFERENCE_PASS（M4：Mamba 式滑窗状态机制——两遍守卫式搬移/环形游标/连续批处理 377 checks；双实现互证；x_vals 种子必须内联 pass-2 的承重细节实测） |
 | algorithm | `demos/algorithm/dsv4_hadamard_rotate_quant` | REFERENCE_PASS（M4：Hadamard 蝴蝶旋转 vs 显式矩阵 oracle（O(n log n) vs O(n²) 对撞）+ FP4/E8M0 scale 契约（Natural/Flydsl/Opus 布局）+ 能量守恒不变量 741 checks） |
 | algorithm | `demos/algorithm/gdn_prefill_fwd_h` | REFERENCE_PASS（M4：分块门控 delta-rule 递推 + 进入态快照链 + 尾部钳制 + 槽间接 49,157 checks；矩阵/逐对双计划互证；g 的 chunk 内重置契约钉死） |
+| algorithm | `demos/algorithm/aiter_dispatch` | SOURCE_VERIFIED + HARDWARE_PASS（host-only）（aiter `aiter_dispatch.h`+`aiter_enum.h` **逐字剥离** @ 1eab5ae12：AT_DISPATCH 宏族——FLOATING16/FLOATING_TYPES/VEC_SIZE 三阶梯类型绑定 + AiterThrowGuard 错误路径抛出消息逐字验证） |
 | algorithm | `demos/algorithm/topk_fp32_key` | SOURCE_VERIFIED + HARDWARE_PASS（host-only）（aiter `topk_fp32_key.h` **逐字剥离** @ 1eab5ae12：radix/sampled 双 selector 共用的 fp32↔uint32 排序键——2562 格点全序扫掠位级全对；**与 M6 改写版独立 twiddle 跨版本全格点一致**（镜像盲区正解）；模块自带 static_assert + NAN_HIGH 双形态 + 翻转负对照） |
 | algorithm | `demos/algorithm/radix_topk_select` | REFERENCE_PASS（M4：fp32 反序 twiddle + 多轮基数选择 + 平局后填规则 + 分档调度阈值 149 checks；key 升序=值降序的反直觉方向实测） |
 | algorithm | `demos/algorithm/dsv4_dequant_gather_k` | REFERENCE_PASS（M4：DSV4 分页 K 记录反量化 gather——分支无 fp8×双 bias 256B 穷举 + e8m0 + 分页置换间接 + bf16 透传 779 checks；KV 双向补全） |
