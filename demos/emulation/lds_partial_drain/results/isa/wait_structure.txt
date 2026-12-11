@@ -1,0 +1,12 @@
+serial
+  s_waitcnt per kernel body: ['lgkmcnt(0)', 'vmcnt(0)', 'lgkmcnt(0)']
+  buffer_load..lds: 1  ds_ops: 1  max VGPR: v4
+pipe FD (src vmcnt(0))
+  s_waitcnt per kernel body: ['lgkmcnt(0)', 'vmcnt(0)', 'vmcnt(0)', 'lgkmcnt(0)']
+  buffer_load..lds: 2  ds_ops: 1  max VGPR: v4
+pipe PD (src vmcnt(1))
+  s_waitcnt per kernel body: ['lgkmcnt(0)', 'vmcnt(0)', 'vmcnt(1)', 'lgkmcnt(0)']
+  buffer_load..lds: 2  ds_ops: 1  max VGPR: v4
+pipe NW (src: no wait)
+  s_waitcnt per kernel body: ['lgkmcnt(0)', 'vmcnt(0)', 'lgkmcnt(0)']
+  buffer_load..lds: 2  ds_ops: 1  max VGPR: v4

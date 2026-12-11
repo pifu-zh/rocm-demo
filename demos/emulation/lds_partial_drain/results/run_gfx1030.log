@@ -1,0 +1,88 @@
+device: AMD Radeon RX 6950 XT (40 CUs)
+
+== LOW  (40 blocks = 1 wave/CU) ==
+working set: 5.24 MB, per wave-tile 128 B
+ iters     serial  dblbuf_fd  dblbuf_pd   gain pd/serial
+    serial        0.197 ms     26.6 GB/s  bit-exact
+    dblbuf_fd     0.229 ms     22.9 GB/s  bit-exact
+    dblbuf_pd     0.121 ms     43.4 GB/s  bit-exact
+         -> pd gain vs serial  +63.3%, vs fd  +89.5%
+    serial        0.223 ms     23.5 GB/s  bit-exact
+    dblbuf_fd     0.269 ms     19.5 GB/s  bit-exact
+    dblbuf_pd     0.142 ms     37.0 GB/s  bit-exact
+         -> pd gain vs serial  +57.9%, vs fd  +90.0%
+    serial        0.338 ms     15.5 GB/s  bit-exact
+    dblbuf_fd     0.443 ms     11.8 GB/s  bit-exact
+    dblbuf_pd     0.297 ms     17.7 GB/s  bit-exact
+         -> pd gain vs serial  +13.9%, vs fd  +49.2%
+    serial        0.782 ms      6.7 GB/s  bit-exact
+    dblbuf_fd     1.120 ms      4.7 GB/s  bit-exact
+    dblbuf_pd     0.984 ms      5.3 GB/s  bit-exact
+         -> pd gain vs serial  -20.5%, vs fd  +13.9%
+    serial        2.563 ms      2.0 GB/s  bit-exact
+    dblbuf_fd     3.830 ms      1.4 GB/s  bit-exact
+    dblbuf_pd     3.731 ms      1.4 GB/s  bit-exact
+         -> pd gain vs serial  -31.3%, vs fd   +2.6%
+
+== HIGH (1280 blocks, 167MB > InfinityCache) ==
+working set: 167.77 MB, per wave-tile 128 B
+ iters     serial  dblbuf_fd  dblbuf_pd   gain pd/serial
+    serial        0.200 ms    838.0 GB/s  bit-exact
+    dblbuf_fd     0.232 ms    723.3 GB/s  bit-exact
+    dblbuf_pd     0.124 ms   1355.6 GB/s  bit-exact
+         -> pd gain vs serial  +61.8%, vs fd  +87.4%
+    serial        0.228 ms    736.6 GB/s  bit-exact
+    dblbuf_fd     0.293 ms    573.3 GB/s  bit-exact
+    dblbuf_pd     0.218 ms    770.3 GB/s  bit-exact
+         -> pd gain vs serial   +4.6%, vs fd  +34.4%
+    serial        0.345 ms    486.9 GB/s  bit-exact
+    dblbuf_fd     0.877 ms    191.4 GB/s  bit-exact
+    dblbuf_pd     0.877 ms    191.4 GB/s  bit-exact
+         -> pd gain vs serial  -60.7%, vs fd   +0.0%
+    serial        0.856 ms    196.0 GB/s  bit-exact
+    dblbuf_fd     3.473 ms     48.3 GB/s  bit-exact
+    dblbuf_pd     3.484 ms     48.2 GB/s  bit-exact
+         -> pd gain vs serial  -75.4%, vs fd   -0.3%
+    serial        3.182 ms     52.7 GB/s  bit-exact
+    dblbuf_fd    13.876 ms     12.1 GB/s  bit-exact
+    dblbuf_pd    13.874 ms     12.1 GB/s  bit-exact
+         -> pd gain vs serial  -77.1%, vs fd   +0.0%
+
+== HIGH-IC (640 blocks x 256 tiles, 20MB fits IC) ==
+working set: 20.97 MB, per wave-tile 128 B
+ iters     serial  dblbuf_fd  dblbuf_pd   gain pd/serial
+    serial        0.062 ms    340.7 GB/s  bit-exact
+    dblbuf_fd     0.069 ms    302.7 GB/s  bit-exact
+    dblbuf_pd     0.041 ms    511.0 GB/s  bit-exact
+         -> pd gain vs serial  +50.0%, vs fd  +68.8%
+    serial        0.068 ms    307.5 GB/s  bit-exact
+    dblbuf_fd     0.084 ms    250.0 GB/s  bit-exact
+    dblbuf_pd     0.047 ms    445.4 GB/s  bit-exact
+         -> pd gain vs serial  +44.9%, vs fd  +78.2%
+    serial        0.097 ms    216.9 GB/s  bit-exact
+    dblbuf_fd     0.146 ms    144.0 GB/s  bit-exact
+    dblbuf_pd     0.127 ms    165.8 GB/s  bit-exact
+         -> pd gain vs serial  -23.6%, vs fd  +15.1%
+    serial        0.209 ms    100.4 GB/s  bit-exact
+    dblbuf_fd     0.466 ms     45.0 GB/s  bit-exact
+    dblbuf_pd     0.466 ms     45.0 GB/s  bit-exact
+         -> pd gain vs serial  -55.2%, vs fd   -0.0%
+    serial        0.657 ms     31.9 GB/s  bit-exact
+    dblbuf_fd     1.825 ms     11.5 GB/s  bit-exact
+    dblbuf_pd     1.827 ms     11.5 GB/s  bit-exact
+         -> pd gain vs serial  -64.1%, vs fd   -0.1%
+
+negative control (dblbuf_nw, LOW, iters=17), 10 reps:
+    nw            0.210 ms     24.9 GB/s  bit-exact
+    nw            0.210 ms     24.9 GB/s  bit-exact
+    nw            0.210 ms     24.9 GB/s  bit-exact
+    nw            0.210 ms     24.9 GB/s  bit-exact
+    nw            0.210 ms     24.9 GB/s  bit-exact
+    nw            0.210 ms     24.9 GB/s  bit-exact
+    nw            0.210 ms     24.9 GB/s  bit-exact
+    nw            0.210 ms     24.9 GB/s  bit-exact
+    nw            0.210 ms     24.9 GB/s  bit-exact
+    nw            0.210 ms     24.9 GB/s  bit-exact
+no-wait control: 0/10 reps produced stale data -> wait not observed (racy; inconclusive)
+
+stall2 done
