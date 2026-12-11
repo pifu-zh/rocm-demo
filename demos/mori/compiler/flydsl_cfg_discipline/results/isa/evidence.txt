@@ -1,0 +1,4 @@
+== specialization ISA deltas ==
+cfg_flag_on_b256: lines=128  shift-const=v_lshl_or_b32 v0, s6, 8
+cfg_flag_off_b256: lines=126  shift-const=v_lshl_or_b32 v0, s6, 8
+cfg_flag_on_b64: lines=128  shift-const=v_lshl_or_b32 v0, s6, 6

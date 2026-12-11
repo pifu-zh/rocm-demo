@@ -1,0 +1,65 @@
+=== specializations ===
+[flydsl.compile] FLYDSL_DUMP_IR=1 dir=/home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256
+[flydsl.compile] dump 00_origin -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/00_origin.mlir
+[flydsl.compile] dump 01_fly_canonicalize -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/01_fly_canonicalize.mlir
+[flydsl.compile] dump 02_fly_rocdl_expand_ops -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/02_fly_rocdl_expand_ops.mlir
+[flydsl.compile] dump 03_fly_layout_lowering -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/03_fly_layout_lowering.mlir
+[flydsl.compile] dump 04_fly_int_swizzle_simplify -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/04_fly_int_swizzle_simplify.mlir
+[flydsl.compile] dump 05_canonicalize -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/05_canonicalize.mlir
+[flydsl.compile] dump 06_fly_convert_atom_call_to_ssa_form -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/06_fly_convert_atom_call_to_ssa_form.mlir
+[flydsl.compile] dump 07_fly_promote_regmem_to_vectorssa -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/07_fly_promote_regmem_to_vectorssa.mlir
+[flydsl.compile] dump 08_convert_fly_to_rocdl -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/08_convert_fly_to_rocdl.mlir
+[flydsl.compile] dump 09_canonicalize -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/09_canonicalize.mlir
+[flydsl.compile] dump 10_convert_scf_to_cf_cse_convert_rocdl_math_ops_convert_gpu_to_rocdl -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/10_convert_scf_to_cf_cse_convert_rocdl_math_ops_convert_gpu_to_rocdl.mlir
+[flydsl.compile] dump 11_func_func_convert_scf_to_cf -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/11_func_func_convert_scf_to_cf.mlir
+[flydsl.compile] dump 12_convert_vector_to_llvm -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/12_convert_vector_to_llvm.mlir
+[flydsl.compile] dump 13_gpu_to_llvm -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/13_gpu_to_llvm.mlir
+[flydsl.compile] dump 14_reconcile_unrealized_casts -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/14_reconcile_unrealized_casts.mlir
+[flydsl.compile] dump 15_fly_emit_gpu_binary -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/15_fly_emit_gpu_binary.mlir
+[flydsl.compile] dump 16_llvm_ir -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/16_llvm_ir.ll
+[flydsl.compile] dump 17_final_isa -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b256/17_final_isa.s
+  flag=True block=256      compile   109.5 ms
+[flydsl.compile] FLYDSL_DUMP_IR=1 dir=/home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256
+[flydsl.compile] dump 00_origin -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/00_origin.mlir
+[flydsl.compile] dump 01_fly_canonicalize -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/01_fly_canonicalize.mlir
+[flydsl.compile] dump 02_fly_rocdl_expand_ops -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/02_fly_rocdl_expand_ops.mlir
+[flydsl.compile] dump 03_fly_layout_lowering -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/03_fly_layout_lowering.mlir
+[flydsl.compile] dump 04_fly_int_swizzle_simplify -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/04_fly_int_swizzle_simplify.mlir
+[flydsl.compile] dump 05_canonicalize -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/05_canonicalize.mlir
+[flydsl.compile] dump 06_fly_convert_atom_call_to_ssa_form -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/06_fly_convert_atom_call_to_ssa_form.mlir
+[flydsl.compile] dump 07_fly_promote_regmem_to_vectorssa -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/07_fly_promote_regmem_to_vectorssa.mlir
+[flydsl.compile] dump 08_convert_fly_to_rocdl -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/08_convert_fly_to_rocdl.mlir
+[flydsl.compile] dump 09_canonicalize -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/09_canonicalize.mlir
+[flydsl.compile] dump 10_convert_scf_to_cf_cse_convert_rocdl_math_ops_convert_gpu_to_rocdl -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/10_convert_scf_to_cf_cse_convert_rocdl_math_ops_convert_gpu_to_rocdl.mlir
+[flydsl.compile] dump 11_func_func_convert_scf_to_cf -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/11_func_func_convert_scf_to_cf.mlir
+[flydsl.compile] dump 12_convert_vector_to_llvm -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/12_convert_vector_to_llvm.mlir
+[flydsl.compile] dump 13_gpu_to_llvm -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/13_gpu_to_llvm.mlir
+[flydsl.compile] dump 14_reconcile_unrealized_casts -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/14_reconcile_unrealized_casts.mlir
+[flydsl.compile] dump 15_fly_emit_gpu_binary -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/15_fly_emit_gpu_binary.mlir
+[flydsl.compile] dump 16_llvm_ir -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/16_llvm_ir.ll
+[flydsl.compile] dump 17_final_isa -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_off_b256/17_final_isa.s
+  flag=False block=256     compile    39.6 ms
+[flydsl.compile] FLYDSL_DUMP_IR=1 dir=/home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64
+[flydsl.compile] dump 00_origin -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/00_origin.mlir
+[flydsl.compile] dump 01_fly_canonicalize -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/01_fly_canonicalize.mlir
+[flydsl.compile] dump 02_fly_rocdl_expand_ops -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/02_fly_rocdl_expand_ops.mlir
+[flydsl.compile] dump 03_fly_layout_lowering -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/03_fly_layout_lowering.mlir
+[flydsl.compile] dump 04_fly_int_swizzle_simplify -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/04_fly_int_swizzle_simplify.mlir
+[flydsl.compile] dump 05_canonicalize -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/05_canonicalize.mlir
+[flydsl.compile] dump 06_fly_convert_atom_call_to_ssa_form -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/06_fly_convert_atom_call_to_ssa_form.mlir
+[flydsl.compile] dump 07_fly_promote_regmem_to_vectorssa -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/07_fly_promote_regmem_to_vectorssa.mlir
+[flydsl.compile] dump 08_convert_fly_to_rocdl -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/08_convert_fly_to_rocdl.mlir
+[flydsl.compile] dump 09_canonicalize -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/09_canonicalize.mlir
+[flydsl.compile] dump 10_convert_scf_to_cf_cse_convert_rocdl_math_ops_convert_gpu_to_rocdl -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/10_convert_scf_to_cf_cse_convert_rocdl_math_ops_convert_gpu_to_rocdl.mlir
+[flydsl.compile] dump 11_func_func_convert_scf_to_cf -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/11_func_func_convert_scf_to_cf.mlir
+[flydsl.compile] dump 12_convert_vector_to_llvm -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/12_convert_vector_to_llvm.mlir
+[flydsl.compile] dump 13_gpu_to_llvm -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/13_gpu_to_llvm.mlir
+[flydsl.compile] dump 14_reconcile_unrealized_casts -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/14_reconcile_unrealized_casts.mlir
+[flydsl.compile] dump 15_fly_emit_gpu_binary -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/15_fly_emit_gpu_binary.mlir
+[flydsl.compile] dump 16_llvm_ir -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/16_llvm_ir.ll
+[flydsl.compile] dump 17_final_isa -> /home/zhuo/workspace/src/rocm-demo/demos/mori/compiler/flydsl_cfg_discipline/results/isa/dump/cfg_flag_on_b64/17_final_isa.s
+  flag=True block=64       compile    39.2 ms
+=== cache hits ===
+  flag=True block=256 (hit) compile     6.0 ms
+  cache entries: 0 (expect >=3 distinct launcher keys)
+flydsl_cfg_disc: PASS

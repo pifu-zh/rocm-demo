@@ -31,6 +31,8 @@ mori 技术解剖与独立复现工程（mori Lab）产出的独立 Demo。上�
 | `shmem_bitcode_pipeline` | shmem 设备 bitcode 流水线（B-08）：emit-llvm→llvm-link→lifetime-strip→符号验证→ISA 逐指令等价；clang24 lifetime 消失/Triton 消费阻断取证 | STATIC_ANALYSIS_PASS + HARDWARE_PASS(源级语义) |
 | `triton_compile_model` | Triton 编译模型（§2）：TTIR→TTGIR→LLIR→ISA→HSACO 全阶段落盘 + hipModule 消费实跑；**上游 triton 3.9 已放弃 RDNA2 的取证**（3.5.1+rocm7.2 可用） | HARDWARE_PASS + STATIC_ANALYSIS_PASS |
 | `flydsl_kernel_model` | FlyDSL 编程模型（§2，MORI-FUSED GEMM+通信融合栈）：`@flyc.kernel(name, known_block_size)`、`const_expr` 编译期分支、ROCDL 内在穿透（`fx.rocdl.ds_bpermute`）、cco 设备层（DevComm/CachedWindow/sdma.put/CoopScope）、分桶 JIT（按 N,K,M bucket 缓存变体）；**"torch 阻塞"推断被推翻——from_c_void_p 原生指针走 torch-free 路径，基础形态 gfx1030 实跑 1024/1024 + 真机 ISA**（GEMM 主体仍 gfx950 专属） | HARDWARE_PASS（基础形态） |
+| `flydsl_escape_hatch` | FlyDSL **模型**：四级逃生舱梯（L1 纯 fx / L2 `fx.rocdl` 内在穿透 ds_bpermute / L3 `_mlir` 直通 `llvm.InlineAsmOp` 手注 `v_med3_f32` / L4 `from_c_void_p` 原生指针主机侧手动布局）——每级位级验证 + ISA 特征指令（L3 手写 asm 原样落在末级 ISA；in-process lld 按 gfx1030 校验拒 `v_brev_b32`） | HARDWARE_PASS |
+| `flydsl_cfg_discipline` | FlyDSL **模型**：编译期配置纪律——const_expr 分支消除（True=*2+1 / False=恒等拷贝，128 vs 126 行 ISA）、known_block_size 烘焙（block 256→移位常数 8、64→6，`v_lshl_or_b32` 实证）、内容寻址缓存命中（106ms→6ms） | HARDWARE_PASS |
 
 ### emulation/
 | Demo | 原理 | 等级 |
