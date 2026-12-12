@@ -42,5 +42,5 @@
 - [x] pin 定版（本文档）
 - [x] 两 pin 浅克隆落地并核验 commit（mooncake @ a00f757 / vllm @ b1388b1）
 - [x] 模块清单对真实目录树核验（本节）
-- [ ] P1 主线搬迁（下一批）
-- [ ] 仿真 driver（P1 内）
+- [x] P1 主线搬迁（2026-12-12：34+47 文件逐字 + hipify 胶水 + 双进程位级 PASS 2.4GB/s 下界）
+- [x] 仿真 driver（pd_sim.cpp：P2PHANDSHAKE + TCP + 位级 0 mismatch）

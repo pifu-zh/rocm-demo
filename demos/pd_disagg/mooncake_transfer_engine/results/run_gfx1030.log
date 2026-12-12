@@ -1,0 +1,9 @@
+[prefill] rpc_port=15576
+[prefill] decode seg=127.0.0.1:16561 page=0x7eae89400000
+[prefill] round0: 18.89 ms  1.8 GB/s
+[prefill] round1: 13.96 ms  2.4 GB/s
+[prefill] round2: 13.52 ms  2.5 GB/s
+[prefill] best 2.5 GB/s
+[decode] rpc_port=16561
+[decode] prefill rpc_port=15576
+[decode] bitwise: 0/8388608 mismatches -> PASS

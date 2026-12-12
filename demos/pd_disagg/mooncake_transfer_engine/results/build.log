@@ -1,0 +1,704 @@
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:33:10: fatal error: 'ylt/coro_io/coro_io.hpp' file not found
+   33 | #include "ylt/coro_io/coro_io.hpp"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated when compiling for gfx1030.
+failed to execute:/opt/rocm/core-10.1/lib/llvm/bin/clang++  --offload-arch=gfx1030  -DUSE_TCP -DUSE_HIP -DUSE_MNNVL -D__HIP_PLATFORM_AMD__ -I /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include -I /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src -I src -I /usr/include/jsoncpp -O1 -fPIC -std=c++20 -c -x hip /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp -o "/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/src_multi_transport.cpp.o"
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/pd_sim.cpp:126:31: error: no member named 'toString' in 'mooncake::Status'
+  126 |                             s.toString().c_str());
+      |                             ~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/pd_sim.cpp:134:35: error: no member named 'toString' in 'mooncake::Status'
+  134 |                                 s.toString().c_str());
+      |                                 ~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/pd_sim.cpp:137:24: error: no member named 'status' in 'mooncake::Transport::TransferStatus'
+  137 |                 if (st.status == mooncake::TransferStatusEnum::FAILED) {
+      |                     ~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/pd_sim.cpp:142:25: error: no member named 'status' in 'mooncake::Transport::TransferStatus'
+  142 |             } while (st.status != mooncake::TransferStatusEnum::COMPLETED);
+      |                      ~~ ^
+4 errors generated when compiling for gfx1030.
+failed to execute:/opt/rocm/core-10.1/lib/llvm/bin/clang++  --offload-arch=gfx1030  -DUSE_TCP -DUSE_HIP -DUSE_MNNVL -D__HIP_PLATFORM_AMD__ -I /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include -I /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src -I src -I /usr/local/include -I /usr/include/jsoncpp -O1 -fPIC -std=c++20 -c -x hip /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/pd_sim.cpp -o "/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/src_pd_sim.cpp.o"
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/pd_sim.cpp:126:31: error: no member named 'toString' in 'mooncake::Status'
+  126 |                             s.toString().c_str());
+      |                             ~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/pd_sim.cpp:134:35: error: no member named 'toString' in 'mooncake::Status'
+  134 |                                 s.toString().c_str());
+      |                                 ~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/pd_sim.cpp:137:24: error: no member named 'status' in 'mooncake::Transport::TransferStatus'
+  137 |                 if (st.status == mooncake::TransferStatusEnum::FAILED) {
+      |                     ~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/pd_sim.cpp:142:25: error: no member named 'status' in 'mooncake::Transport::TransferStatus'
+  142 |             } while (st.status != mooncake::TransferStatusEnum::COMPLETED);
+      |                      ~~ ^
+4 errors generated when compiling for gfx1030.
+failed to execute:/opt/rocm/core-10.1/lib/llvm/bin/clang++  --offload-arch=gfx1030  -DUSE_TCP -DUSE_HIP -DUSE_MNNVL -D__HIP_PLATFORM_AMD__ -I /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include -I /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src -I src -I /usr/local/include -I /usr/include/jsoncpp -O1 -fPIC -std=c++20 -c -x hip /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/pd_sim.cpp -o "/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/src_pd_sim.cpp.o"
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for gfx1030.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for host.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for gfx1030.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for host.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for gfx1030.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for host.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for gfx1030.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for host.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for gfx1030.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for host.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for gfx1030.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for host.
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:279:25: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  279 |     ibv_send_wr wr_list[wr_count], *bad_wr = nullptr;
+      |                         ^~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:279:25: note: read of non-const variable 'wr_count' is not allowed in a constant expression
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:273:9: note: declared here
+  273 |     int wr_count = std::min(max_wr_depth_ - wr_depth_list_[qp_index],
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:280:22: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  280 |     ibv_sge sge_list[wr_count];
+      |                      ^~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:280:22: note: read of non-const variable 'wr_count' is not allowed in a constant expression
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:273:9: note: declared here
+  273 |     int wr_count = std::min(max_wr_depth_ - wr_depth_list_[qp_index],
+      |         ^
+2 warnings generated when compiling for gfx1030.
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:279:25: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  279 |     ibv_send_wr wr_list[wr_count], *bad_wr = nullptr;
+      |                         ^~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:279:25: note: read of non-const variable 'wr_count' is not allowed in a constant expression
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:273:9: note: declared here
+  273 |     int wr_count = std::min(max_wr_depth_ - wr_depth_list_[qp_index],
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:280:22: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  280 |     ibv_sge sge_list[wr_count];
+      |                      ^~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:280:22: note: read of non-const variable 'wr_count' is not allowed in a constant expression
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:273:9: note: declared here
+  273 |     int wr_count = std::min(max_wr_depth_ - wr_depth_list_[qp_index],
+      |         ^
+2 warnings generated when compiling for host.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for gfx1030.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for host.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for gfx1030.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for host.
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:279:25: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  279 |     ibv_send_wr wr_list[wr_count], *bad_wr = nullptr;
+      |                         ^~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:279:25: note: read of non-const variable 'wr_count' is not allowed in a constant expression
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:273:9: note: declared here
+  273 |     int wr_count = std::min(max_wr_depth_ - wr_depth_list_[qp_index],
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:280:22: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  280 |     ibv_sge sge_list[wr_count];
+      |                      ^~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:280:22: note: read of non-const variable 'wr_count' is not allowed in a constant expression
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:273:9: note: declared here
+  273 |     int wr_count = std::min(max_wr_depth_ - wr_depth_list_[qp_index],
+      |         ^
+2 warnings generated when compiling for gfx1030.
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:279:25: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  279 |     ibv_send_wr wr_list[wr_count], *bad_wr = nullptr;
+      |                         ^~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:279:25: note: read of non-const variable 'wr_count' is not allowed in a constant expression
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:273:9: note: declared here
+  273 |     int wr_count = std::min(max_wr_depth_ - wr_depth_list_[qp_index],
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:280:22: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  280 |     ibv_sge sge_list[wr_count];
+      |                      ^~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:280:22: note: read of non-const variable 'wr_count' is not allowed in a constant expression
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:273:9: note: declared here
+  273 |     int wr_count = std::min(max_wr_depth_ - wr_depth_list_[qp_index],
+      |         ^
+2 warnings generated when compiling for host.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for gfx1030.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/multi_transport.cpp:24:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for host.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for gfx1030.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:60:9: warning: 'install' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   60 |     int install(std::string &local_server_name,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:377:17: note: overridden virtual function is here
+  377 |     virtual int install(std::string &local_server_name,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:68:9: warning: 'registerLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   68 |     int registerLocalMemory(void *addr, size_t length,
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:390:17: note: overridden virtual function is here
+  390 |     virtual int registerLocalMemory(void *addr, size_t length,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:72:9: warning: 'unregisterLocalMemory' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   72 |     int unregisterLocalMemory(void *addr, bool update_metadata = false);
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:395:17: note: overridden virtual function is here
+  395 |     virtual int unregisterLocalMemory(void *addr,
+      |                 ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/tcp_transport/tcp_transport.cpp:16:
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/tcp_transport/tcp_transport.h:74:9: warning: 'registerLocalMemoryBatch' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     int registerLocalMemoryBatch(
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/include/transport/transport.h:398:17: note: overridden virtual function is here
+  398 |     virtual int registerLocalMemoryBatch(
+      |                 ^
+4 warnings generated when compiling for host.
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:279:25: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  279 |     ibv_send_wr wr_list[wr_count], *bad_wr = nullptr;
+      |                         ^~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:279:25: note: read of non-const variable 'wr_count' is not allowed in a constant expression
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:273:9: note: declared here
+  273 |     int wr_count = std::min(max_wr_depth_ - wr_depth_list_[qp_index],
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:280:22: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  280 |     ibv_sge sge_list[wr_count];
+      |                      ^~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:280:22: note: read of non-const variable 'wr_count' is not allowed in a constant expression
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:273:9: note: declared here
+  273 |     int wr_count = std::min(max_wr_depth_ - wr_depth_list_[qp_index],
+      |         ^
+2 warnings generated when compiling for gfx1030.
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:279:25: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  279 |     ibv_send_wr wr_list[wr_count], *bad_wr = nullptr;
+      |                         ^~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:279:25: note: read of non-const variable 'wr_count' is not allowed in a constant expression
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:273:9: note: declared here
+  273 |     int wr_count = std::min(max_wr_depth_ - wr_depth_list_[qp_index],
+      |         ^
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:280:22: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+  280 |     ibv_sge sge_list[wr_count];
+      |                      ^~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:280:22: note: read of non-const variable 'wr_count' is not allowed in a constant expression
+/home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_transfer_engine/build/hip/src/transport/rdma_transport/rdma_endpoint.cpp:273:9: note: declared here
+  273 |     int wr_count = std::min(max_wr_depth_ - wr_depth_list_[qp_index],
+      |         ^
+2 warnings generated when compiling for host.
