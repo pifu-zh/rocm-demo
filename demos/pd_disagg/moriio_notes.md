@@ -58,3 +58,40 @@ Python IO API——**与 mori lab（~/workspace/src/mori）同源**，本笔记�
   vLLM 同一 connector 框架可换底座（base.py 契约）
 - **单卡仿真**：mori.io 的 RDMA 后端单卡不可用；机制级仿真循
   `mooncake_transfer_engine/pd_sim.cpp` 先例（单卡双进程 + loopback）
+
+## 实装依赖判定（2026-12-12，容器内实测）
+
+**mori.io 来源** = mori 上游仓库的 python 包（`python/mori/io/`，`from mori import
+cpp as mori_cpp`——pybind 模块 `mori_cpp` 由 `src/pybind/pybind_io.cpp` 等
+经 setup.py→CMake 构建）。本仓库已有 pin 的克隆：`~/workspace/src/mori/upstream/mori`
+@ c5bdc391（子模块 spdlog/msgpack-c 需 `git submodule update --init`，
+容器内 git 需先 `safe.directory` 配置）。
+
+**后端矩阵与单卡可行性**（`python/mori/io/engine.py` + `include/mori/io/backend.hpp`）：
+
+| BackendType | 依赖 | 单卡可用性 |
+|---|---|---|
+| RDMA | IB 硬件 + verbs | ✗（无 RDMA 网卡）|
+| XGMI | MI 系列 GPU 拓扑 | ✗（gfx1030 无 XGMI）|
+| FABRIC | MI300 fabric | ✗ |
+| OFI | libfabric（apt 可装）| 硬件依赖同 RDMA |
+| **TCP** | 无硬件 | ✓ **但仅仿真模式**——backend.hpp:123 原话
+  "Only creatable in simulation mode (MORI_IO_SIM_ENABLE=1); there is no
+  hardware TCP backend" |
+
+**实装链（已验证到 libmori_io.so 构建成功）**：
+```
+apt: libpci-dev libfabric-dev libboost-dev libgflags-dev（+ P1 已装的 ylt-IBV/asio）
+pip: pybind11（--break-system-packages）
+git: 3rdparty 子模块（spdlog/msgpack-c 等）
+cmake -DMORI_IO_SIM_ENABLE=1 -DBUILD_IO=ON -DBUILD_APPLICATION=ON \
+      -DBUILD_TESTS=OFF -DUSE_ROCM=ON ...
+→ libmori_io.so（2.0MB，本容器已构建产出）
+```
+- 构建要点：`BUILD_APPLICATION=ON` 是 **libmori_io.so 的硬链接依赖**
+  （关掉则 `-lmori_application` 链接失败）；BUILD_TESTS=OFF（tests 拉
+  application 符号会先炸）
+- 全包 `pip install .`（mori_cpp pybind）为剩余一步——构建时间较长，
+  依赖已全部就位
+- 实装后 moriio 编排可跑 **TCP 仿真底座**（无 RDMA 硬件）——与 mori lab
+  的 io_sim_model 同机制（控制面真实+数据面模型）

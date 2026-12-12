@@ -1,0 +1,4 @@
+connected: OK
+PutStart over RPC: buffer_address_=0x1000 size=9216
+GetReplicaList over RPC: addr=0x1000
+pd_rpc_client: PASS

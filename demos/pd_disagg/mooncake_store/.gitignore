@@ -1,2 +1,7 @@
+build/
 build_store/
+pd_sim
 store_probe
+store_master_probe
+pd_rpc_client
+mooncake_master

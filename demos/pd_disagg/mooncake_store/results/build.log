@@ -1,0 +1,26 @@
+/usr/bin/ld: /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_store/build_store/master_client.o: in function `void mooncake::ScopedVLogTimer::LogResponse<char const (&) [12], mooncake::ErrorCode&>(char const (&) [12], mooncake::ErrorCode&)':
+master_client.cpp:(.text._ZN8mooncake15ScopedVLogTimer11LogResponseIJRA12_KcRNS_9ErrorCodeEEEEvDpOT_[_ZN8mooncake15ScopedVLogTimer11LogResponseIJRA12_KcRNS_9ErrorCodeEEEEvDpOT_]+0x29e): undefined reference to `mooncake::toString[abi:cxx11](mooncake::ErrorCode)'
+/usr/bin/ld: /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_store/build_store/master_client.o: in function `void mooncake::ScopedVLogTimer::LogResponse<char const (&) [12], mooncake::ErrorCode>(char const (&) [12], mooncake::ErrorCode&&)':
+master_client.cpp:(.text._ZN8mooncake15ScopedVLogTimer11LogResponseIJRA12_KcNS_9ErrorCodeEEEEvDpOT_[_ZN8mooncake15ScopedVLogTimer11LogResponseIJRA12_KcNS_9ErrorCodeEEEEvDpOT_]+0x29e): undefined reference to `mooncake::toString[abi:cxx11](mooncake::ErrorCode)'
+/usr/bin/ld: /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_store/build_store/master_client.o: in function `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > mooncake::expected_to_str<void>(tl::expected<void, mooncake::ErrorCode> const&)':
+master_client.cpp:(.text._ZN8mooncake15expected_to_strIvEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKN2tl8expectedIT_NS_9ErrorCodeEEE[_ZN8mooncake15expected_to_strIvEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKN2tl8expectedIT_NS_9ErrorCodeEEE]+0x241): undefined reference to `mooncake::toString[abi:cxx11](mooncake::ErrorCode)'
+/usr/bin/ld: /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_store/build_store/master_client.o: in function `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > mooncake::expected_to_str<bool>(tl::expected<bool, mooncake::ErrorCode> const&)':
+master_client.cpp:(.text._ZN8mooncake15expected_to_strIbEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKN2tl8expectedIT_NS_9ErrorCodeEEE[_ZN8mooncake15expected_to_strIbEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKN2tl8expectedIT_NS_9ErrorCodeEEE]+0x2ef): undefined reference to `mooncake::toString[abi:cxx11](mooncake::ErrorCode)'
+/usr/bin/ld: /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_store/build_store/master_client.o: in function `std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > mooncake::expected_to_str<long>(tl::expected<long, mooncake::ErrorCode> const&)':
+master_client.cpp:(.text._ZN8mooncake15expected_to_strIlEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKN2tl8expectedIT_NS_9ErrorCodeEEE[_ZN8mooncake15expected_to_strIlEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKN2tl8expectedIT_NS_9ErrorCodeEEE]+0x2ce): undefined reference to `mooncake::toString[abi:cxx11](mooncake::ErrorCode)'
+/usr/bin/ld: /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_store/build_store/master_client.o:master_client.cpp:(.text._ZN8mooncake15expected_to_strISt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS7_EEEES7_RKN2tl8expectedIT_NS_9ErrorCodeEEE[_ZN8mooncake15expected_to_strISt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS7_EEEES7_RKN2tl8expectedIT_NS_9ErrorCodeEEE]+0x2cd): more undefined references to `mooncake::toString[abi:cxx11](mooncake::ErrorCode)' follow
+collect2: error: ld returned 1 exit status
+/usr/bin/ld: cannot find build_store/master.o: No such file or directory
+/usr/bin/ld: cannot find build_store/default_config.o: No such file or directory
+/usr/bin/ld: cannot find build_store/http_metadata_server.o: No such file or directory
+/usr/bin/ld: cannot find build_store/ha_glue_stub.o: No such file or directory
+/usr/bin/ld: cannot find build_store/rpc_service.o: No such file or directory
+/usr/bin/ld: cannot find build_store/allocator.o: No such file or directory
+/usr/bin/ld: cannot find build_store/master_service.o: No such file or directory
+/usr/bin/ld: cannot find build_store/master_metric_manager.o: No such file or directory
+/usr/bin/ld: cannot find build_store/segment.o: No such file or directory
+/usr/bin/ld: cannot find build_store/task_manager.o: No such file or directory
+/usr/bin/ld: cannot find build_store/utils.o: No such file or directory
+/usr/bin/ld: cannot find build_store/types.o: No such file or directory
+/usr/bin/ld: cannot find build_store/libstore_alloc.a: No such file or directory
+collect2: error: ld returned 1 exit status

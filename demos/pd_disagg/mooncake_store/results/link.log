@@ -1,0 +1,7 @@
+/usr/bin/ld: cannot find /home/zhuo/workspace/src/rocm-demo/demos/pd_disagg/mooncake_store/src/store_probe.cpp) continue ;;
+            src/pd_sim.cpp) continue ;;
+            src/store_master_probe.cpp) continue ;;
+            src/pd_rpc_client.cpp) continue ;;
+            src/ha_glue_stub.cpp) continue ;;
+            src/store_probe.cppXXX: No such file or directory
+collect2: error: ld returned 1 exit status

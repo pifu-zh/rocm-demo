@@ -61,3 +61,23 @@ MountSegment(64MB 宿主段) → 3×PutStart(9216B) → 落点全部在段内且
   COMPLETE 对象撤销 → invalid_replica_status，首轮 driver 即踩，上游日志直说）；
   重复 PutStart → `OBJECT_ALREADY_EXISTS`
 - 依赖新增：boost（task_manager 的 functional/hash）
+
+## P4：RPC 服务面（mooncake_master 守护进程 + MasterClient 跨进程）
+
+master.cpp **verbatim 即上游 main**（gflags 配置 + ylt coro_rpc_server +
+RegisterRpcService）——`mooncake_master --rpc_port 50051` 守护进程 +
+`MasterClient`（coro_rpc 客户端）跨进程全链：
+
+```
+Connect → MountSegment(RPC) → PutStart(RPC, 返回落点) → PutEnd(RPC)
+→ GetReplicaList(RPC) → ExistKey → NOT_FOUND 负对照（全走真 RPC 协议）
+```
+
+- 依赖旗标：`-DYLT_ENABLE_IBV`（ylt 0.5.7 需以 IBV 选项重建——master.cpp
+  的 `init_ibv()` 调用在该守卫内；链接 `-libverbs`）
+- **HA 面以符号 stub 占位**（`ha_glue_stub.cpp`，支线胶水如实记录）：
+  MasterServiceSupervisor 定义在 ha_helper.cpp → etcd_helper.h → Go CGO
+  wrapper（Go 工具链）；单卡非 HA 运行不触达该分支，stub 仅使链接通过
+- version.h 由 CMake 模板 substitute 生成（胶水生成物，台账排除）
+
+复现同上：`scripts/build_run.sh` 全流程含 P4 段。
