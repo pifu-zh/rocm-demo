@@ -1,0 +1,13 @@
+== cmp ledger (upstream aiter @ 1eab5ae12) ==
+OK  include/cache.h
+OK  include/aiter_stream.h
+OK  include/attention_dtypes.h
+OK  include/aiter_opus_plus.h
+OK  include/aiter_tensor.h
+OK  include/attention_generic.cuh
+OK  include/dtype_float16.cuh
+OK  include/dtype_float32.cuh
+OK  include/dtype_bfloat16.cuh
+OK  include/dtype_fp8.cuh
+OK  include/lru_cache.h
+OK  src/cache_kernels.cu (5980L)

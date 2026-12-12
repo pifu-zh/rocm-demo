@@ -1,0 +1,551 @@
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/main.cpp:16:
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/cache.h:5:
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_tensor.h:149:17: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  149 |                 hipFreeAsync(ptr, stream_);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_tensor.h:151:17: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  151 |                 hipFree(ptr);
+      |                 ^~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_tensor.h:175:21: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  175 |                     hipFreeAsync(ptr, stream_);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_tensor.h:177:21: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  177 |                     hipFree(ptr);
+      |                     ^~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/main.cpp:187:52: warning: format specifies type 'unsigned int' but the argument has type 'size_t' (aka 'unsigned long') [-Wformat]
+  186 |                 std::printf("concat_and_cache_mla plain: %s (%u fp32 slots, %d mism)\n",
+      |                                                              ~~
+      |                                                              %zu
+  187 |                             bad ? "FAIL" : "PASS", cache.numel(), bad);
+      |                                                    ^~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/main.cpp:201:59: warning: format specifies type 'unsigned int' but the argument has type 'size_t' (aka 'unsigned long') [-Wformat]
+  200 |                                 "gfx1030 (%u slots untouched; documented portability "
+      |                                           ~~
+      |                                           %zu
+  201 |                                 "finding, not a gate)\n", cache.numel());
+      |                                                           ^~~~~~~~~~~~~
+6 warnings generated when compiling for gfx1030.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/main.cpp:16:
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/cache.h:5:
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_tensor.h:149:17: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  149 |                 hipFreeAsync(ptr, stream_);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_tensor.h:151:17: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  151 |                 hipFree(ptr);
+      |                 ^~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_tensor.h:175:21: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  175 |                     hipFreeAsync(ptr, stream_);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_tensor.h:177:21: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  177 |                     hipFree(ptr);
+      |                     ^~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/main.cpp:187:52: warning: format specifies type 'unsigned int' but the argument has type 'size_t' (aka 'unsigned long') [-Wformat]
+  186 |                 std::printf("concat_and_cache_mla plain: %s (%u fp32 slots, %d mism)\n",
+      |                                                              ~~
+      |                                                              %zu
+  187 |                             bad ? "FAIL" : "PASS", cache.numel(), bad);
+      |                                                    ^~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/main.cpp:201:59: warning: format specifies type 'unsigned int' but the argument has type 'size_t' (aka 'unsigned long') [-Wformat]
+  200 |                                 "gfx1030 (%u slots untouched; documented portability "
+      |                                           ~~
+      |                                           %zu
+  201 |                                 "finding, not a gate)\n", cache.numel());
+      |                                                           ^~~~~~~~~~~~~
+6 warnings generated when compiling for host.
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:12:
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/cache.h:5:
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_tensor.h:149:17: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  149 |                 hipFreeAsync(ptr, stream_);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_tensor.h:151:17: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  151 |                 hipFree(ptr);
+      |                 ^~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_tensor.h:175:21: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  175 |                     hipFreeAsync(ptr, stream_);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_tensor.h:177:21: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  177 |                     hipFree(ptr);
+      |                     ^~~~~~~~~~~~
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:14:
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/hip_reduce.h:398:26: warning: definition of a static variable in a constexpr function is a C++23 extension [-Wc++23-extensions]
+  398 |     static constexpr int waves     = BlockSize / WARP_SIZE;
+      |                          ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/hip_reduce.h:399:26: warning: definition of a static variable in a constexpr function is a C++23 extension [-Wc++23-extensions]
+  399 |     static constexpr int wave_size = WARP_SIZE;
+      |                          ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/hip_reduce.h:410:22: warning: definition of a static variable in a constexpr function is a C++23 extension [-Wc++23-extensions]
+  410 |         __shared__ T smem[waves];
+      |                      ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:17:
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/opus/opus.hpp:421:45: warning: use of CUDA/HIP target attributes on deduction guides is deprecated; they will be rejected in a future version of Clang [-Wdeprecated-attributes]
+  421 | template<typename... T> __host__ __device__ tuple(T&&...) -> tuple<remove_cvref_t<T>...>;
+      |                                             ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/opus/opus.hpp:4052:17: warning: use of function template name with no prior declaration in function call with explicit template arguments is a C++20 extension [-Wc++20-extensions]
+ 4052 |     return TA{}(make_mfma<d_a, d_b, d_c>(WS{}, WA{}, number<warp_size>{}),
+      |                 ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5122:5: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5122 |     DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(), "fp8_e4m3", CALL_INDEXER_K_QUANT_AND_CACHE);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:209:17: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  209 |     if(KV_DTYPE == "auto")                                                             \
+      |        ~~~~~~~~ ^  ~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5122:5: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5122 |     DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(), "fp8_e4m3", CALL_INDEXER_K_QUANT_AND_CACHE);
+      |     ^                                                  ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:209:17: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  209 |     if(KV_DTYPE == "auto")                                                             \
+      |        ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5122:5: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5122 |     DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(), "fp8_e4m3", CALL_INDEXER_K_QUANT_AND_CACHE);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:21: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |            ~~~~~~~~ ^  ~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5122:5: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5122 |     DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(), "fp8_e4m3", CALL_INDEXER_K_QUANT_AND_CACHE);
+      |     ^                                                  ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:21: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |            ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5122:5: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5122 |     DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(), "fp8_e4m3", CALL_INDEXER_K_QUANT_AND_CACHE);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:42: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |                                 ~~~~~~~~ ^  ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5122:5: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5122 |     DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(), "fp8_e4m3", CALL_INDEXER_K_QUANT_AND_CACHE);
+      |     ^                                                  ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:42: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |                                 ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5330:9: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5330 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 5331 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~~
+ 5332 |                                                 CALL_INDEXER_QK_ROPE_QUANT_AND_CACHE_FP4);
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:209:17: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  209 |     if(KV_DTYPE == "auto")                                                             \
+      |        ~~~~~~~~ ^  ~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5330:9: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5330 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^
+ 5331 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:209:17: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  209 |     if(KV_DTYPE == "auto")                                                             \
+      |        ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5330:9: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5330 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 5331 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~~
+ 5332 |                                                 CALL_INDEXER_QK_ROPE_QUANT_AND_CACHE_FP4);
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:21: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |            ~~~~~~~~ ^  ~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5330:9: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5330 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^
+ 5331 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:21: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |            ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5330:9: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5330 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 5331 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~~
+ 5332 |                                                 CALL_INDEXER_QK_ROPE_QUANT_AND_CACHE_FP4);
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:42: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |                                 ~~~~~~~~ ^  ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5330:9: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5330 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^
+ 5331 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:42: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |                                 ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5336:9: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5336 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 5337 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~~
+ 5338 |                                                 CALL_INDEXER_QK_ROPE_QUANT_AND_CACHE);
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:209:17: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  209 |     if(KV_DTYPE == "auto")                                                             \
+      |        ~~~~~~~~ ^  ~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5336:9: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5336 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^
+ 5337 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:209:17: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  209 |     if(KV_DTYPE == "auto")                                                             \
+      |        ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5336:9: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5336 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 5337 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~~
+ 5338 |                                                 CALL_INDEXER_QK_ROPE_QUANT_AND_CACHE);
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:21: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |            ~~~~~~~~ ^  ~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5336:9: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5336 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^
+ 5337 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:21: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |            ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5336:9: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5336 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 5337 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~~
+ 5338 |                                                 CALL_INDEXER_QK_ROPE_QUANT_AND_CACHE);
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:42: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |                                 ~~~~~~~~ ^  ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5336:9: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5336 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^
+ 5337 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:42: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |                                 ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+  522 | __global__ void reshape_and_cache_with_block_quant_kernel(
+      |                 ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:522:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+  769 | __global__ void reshape_and_cache_with_block_quant_kernel_for_asmpa(
+      |                 ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:769:17: warning: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering [-Wpass-failed=transform-warning]
+99 warnings generated when compiling for gfx1030.
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+ld.lld: warning: <unknown>:0:0: loop not unrolled: the optimizer was unable to perform the requested transformation; the transformation might be disabled or specified as part of an unsupported transformation ordering
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:12:
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/cache.h:5:
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_tensor.h:149:17: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  149 |                 hipFreeAsync(ptr, stream_);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_tensor.h:151:17: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  151 |                 hipFree(ptr);
+      |                 ^~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_tensor.h:175:21: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  175 |                     hipFreeAsync(ptr, stream_);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_tensor.h:177:21: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  177 |                     hipFree(ptr);
+      |                     ^~~~~~~~~~~~
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:14:
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/hip_reduce.h:398:26: warning: definition of a static variable in a constexpr function is a C++23 extension [-Wc++23-extensions]
+  398 |     static constexpr int waves     = BlockSize / WARP_SIZE;
+      |                          ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/hip_reduce.h:399:26: warning: definition of a static variable in a constexpr function is a C++23 extension [-Wc++23-extensions]
+  399 |     static constexpr int wave_size = WARP_SIZE;
+      |                          ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/hip_reduce.h:410:22: warning: definition of a static variable in a constexpr function is a C++23 extension [-Wc++23-extensions]
+  410 |         __shared__ T smem[waves];
+      |                      ^
+In file included from /home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:17:
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/opus/opus.hpp:421:45: warning: use of CUDA/HIP target attributes on deduction guides is deprecated; they will be rejected in a future version of Clang [-Wdeprecated-attributes]
+  421 | template<typename... T> __host__ __device__ tuple(T&&...) -> tuple<remove_cvref_t<T>...>;
+      |                                             ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5122:5: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5122 |     DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(), "fp8_e4m3", CALL_INDEXER_K_QUANT_AND_CACHE);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:209:17: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  209 |     if(KV_DTYPE == "auto")                                                             \
+      |        ~~~~~~~~ ^  ~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5122:5: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5122 |     DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(), "fp8_e4m3", CALL_INDEXER_K_QUANT_AND_CACHE);
+      |     ^                                                  ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:209:17: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  209 |     if(KV_DTYPE == "auto")                                                             \
+      |        ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5122:5: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5122 |     DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(), "fp8_e4m3", CALL_INDEXER_K_QUANT_AND_CACHE);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:21: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |            ~~~~~~~~ ^  ~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5122:5: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5122 |     DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(), "fp8_e4m3", CALL_INDEXER_K_QUANT_AND_CACHE);
+      |     ^                                                  ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:21: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |            ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5122:5: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5122 |     DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(), "fp8_e4m3", CALL_INDEXER_K_QUANT_AND_CACHE);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:42: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |                                 ~~~~~~~~ ^  ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5122:5: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5122 |     DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(), "fp8_e4m3", CALL_INDEXER_K_QUANT_AND_CACHE);
+      |     ^                                                  ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:42: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |                                 ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5330:9: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5330 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 5331 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~~
+ 5332 |                                                 CALL_INDEXER_QK_ROPE_QUANT_AND_CACHE_FP4);
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:209:17: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  209 |     if(KV_DTYPE == "auto")                                                             \
+      |        ~~~~~~~~ ^  ~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5330:9: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5330 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^
+ 5331 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:209:17: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  209 |     if(KV_DTYPE == "auto")                                                             \
+      |        ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5330:9: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5330 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 5331 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~~
+ 5332 |                                                 CALL_INDEXER_QK_ROPE_QUANT_AND_CACHE_FP4);
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:21: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |            ~~~~~~~~ ^  ~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5330:9: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5330 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^
+ 5331 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:21: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |            ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5330:9: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5330 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 5331 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~~
+ 5332 |                                                 CALL_INDEXER_QK_ROPE_QUANT_AND_CACHE_FP4);
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:42: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |                                 ~~~~~~~~ ^  ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5330:9: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5330 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^
+ 5331 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:42: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |                                 ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5336:9: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5336 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 5337 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~~
+ 5338 |                                                 CALL_INDEXER_QK_ROPE_QUANT_AND_CACHE);
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:209:17: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  209 |     if(KV_DTYPE == "auto")                                                             \
+      |        ~~~~~~~~ ^  ~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5336:9: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5336 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^
+ 5337 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:209:17: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  209 |     if(KV_DTYPE == "auto")                                                             \
+      |        ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5336:9: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5336 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 5337 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~~
+ 5338 |                                                 CALL_INDEXER_QK_ROPE_QUANT_AND_CACHE);
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:21: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |            ~~~~~~~~ ^  ~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5336:9: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5336 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^
+ 5337 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:21: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |            ~~~~~~~~ ^
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5336:9: warning: comparison between two arrays compare their addresses and will be deprecated in c++20; to compare array addresses, use unary '+' to decay operands to pointers [-Warray-compare]
+ 5336 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 5337 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~~
+ 5338 |                                                 CALL_INDEXER_QK_ROPE_QUANT_AND_CACHE);
+      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:42: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |                                 ~~~~~~~~ ^  ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/src/cache_kernels.cu:5336:9: warning: result of comparison against a string literal is unspecified (use an explicit string comparison function instead) [-Wstring-compare]
+ 5336 |         DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch(k.dtype(),
+      |         ^
+ 5337 |                                                 "fp8_e4m3",
+      |                                                 ~~~~~~~~~~
+/home/zhuo/workspace/src/rocm-demo/demos/algorithm/kv_cache_stack/include/aiter_dispatch.h:230:42: note: expanded from macro 'DISPATCH_BY_KV_CACHE_DTYPE_OPUS_rmTorch'
+  230 |         if(KV_DTYPE == "fp8" || KV_DTYPE == "fp8_e4m3")                                \
+      |                                 ~~~~~~~~ ^
+26 warnings generated when compiling for host.

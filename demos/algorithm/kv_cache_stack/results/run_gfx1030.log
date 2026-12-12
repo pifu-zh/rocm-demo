@@ -1,0 +1,5 @@
+device: AMD Radeon RX 6950 XT
+reshape_and_cache : PASS (16384 fp16 slots, 0 mismatches)
+concat_and_cache_mla plain: PASS (35968 fp32 slots, 0 mism)
+concat_and_cache_mla OPT: SILENT-NO-WRITE confirmed on gfx1030 (36864 slots untouched; documented portability finding, not a gate)
+kv_cache_stack probe: PASS
