@@ -1,0 +1,8 @@
+t_kernel  solo :     1.74 ms (1850 GB/s eff)
+t_sdma    solo :     0.56 ms (481 GB/s)
+t_serial       :     2.38 ms (= 1.74 + 0.56)
+t_parallel     :     1.80 ms
+
+summary: copy-hidden fraction = (t_serial-t_par)/t_sdma = 104%
+         t_par 1.80 vs max(t_k 1.74, t_c 0.56)=1.74  serial/par speedup = 1.32x
+verdict: CONCURRENT — SDMA 拷贝几乎完全隐藏于 shader（机制前提成立）
