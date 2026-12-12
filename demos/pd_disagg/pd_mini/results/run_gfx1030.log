@@ -1,0 +1,8 @@
+[prefill] rpc_port=16594
+[prefill] push round0: 18.08 ms  1.9 GB/s
+[prefill] push round1: 13.49 ms  2.5 GB/s
+[prefill] push round2: 13.51 ms  2.5 GB/s
+[prefill] best 2.5 GB/s
+[prefill] pull bitwise: 0/8388608 mismatches -> PASS
+[decode] rpc_port=15482
+[decode] push bitwise: 0/8388608 mismatches -> PASS
