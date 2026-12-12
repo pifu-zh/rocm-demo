@@ -44,3 +44,7 @@
 - [x] 模块清单对真实目录树核验（本节）
 - [x] P1 主线搬迁（2026-12-12：34+47 文件逐字 + hipify 胶水 + 双进程位级 PASS 2.4GB/s 下界）
 - [x] 仿真 driver（pd_sim.cpp：P2PHANDSHAKE + TCP + 位级 0 mismatch）
+- [x] P2 allocator 家族（2026-12-12：cachelib slab 栈 + offset_allocator，真实 KV 页负载 PASS，mooncake_store/）
+- [x] P3 MasterService 对象寻址（2026-12-12：MountSegment/PutStart 落点/PutEnd/GetReplicaList + 三负对照 PASS，同目录 README P3 节）
+- [x] vLLM 支线盘点（moriio_notes.md：mori.io 原语面 + 编排架构 + 与 mori lab 交汇）
+- [x] 2b SDMA 并发实验（hardware/sdma_concurrency：copy-hidden 105%，机制前提成立）
