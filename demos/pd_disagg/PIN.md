@@ -12,23 +12,35 @@
 
 克隆位置：`~/workspace/src/mooncake`、`~/workspace/src/vllm`（shallow @ tag，容器内直连 GitHub）
 
-## 主线机制模块清单（Mooncake v0.3.9，待逐库对路径）
+## 主线机制模块清单（Mooncake v0.3.9，2026-12-12 对真实目录树核验）
 
-1. **mooncake-transfer-engine**：`TransferEngine` API + transport 层级
-   （TCP / RDMA / nvmeof）+ transfer_task/metadata——PD 间 KV 批量传输的核心
-2. **mooncake-store**：KV cache 对象存储（master/allocator/segment 管理）
-3. **integration adapters**：与 vLLM connector 的对接面（支线参考，Python）
+1. **mooncake-transfer-engine**（src 共 5739 行 + include/）：
+   - 主干：`transfer_engine{,.h,_impl,_c}.cpp/h`、`multi_transport`、`topology`、
+     `transfer_metadata*`、`memory_location`、`config/common/error`
+   - transport 层级（`src/transport/`，12 项）：**`hip_transport`（1085L：
+     hip_transport.cpp 880 + event_pool 113 + stream_pool 92，`hipMemcpyAsync`
+     + stream pool——AMD GPU 原生 KV transport，正中本仓库 HIP/ROCm 线）**、
+     `tcp_transport`（单卡 loopback 仿真通道）、rdma/nvmeof/nvlink/
+     intranode_nvlink/cxl/ascend/barex、`rpc_communicator`、`transport.cpp`
+2. **mooncake-store**（src 848K）：KV cache 对象存储（allocator/
+   allocation_strategy/cachelib_memory_allocator/client_buffer…）
+3. **integration adapters**：`mooncake-integration/` 与 vLLM connector 对接（支线，Python）
 
 ## 剥离批次计划
 
-- **批次 P1**：transfer-engine 主干头文件 + TCP transport（单卡 loopback 可仿真——
-  同机双进程即假 prefill/decode 实例，无需真实 RDMA 硬件）
-- **批次 P2**：store 侧（对象寻址 + allocator）按需
-- **仿真 driver**：单卡双进程（fork 先于 HIP 调用的既有纪律），prefill 实例写 KV
-  页 → transfer → decode 实例读回，位级对拍 + 带宽/延迟测量（下界声明）
+- **批次 P1（下一批）**：transfer-engine 主干（include/ + src 主干 cpp）+
+  `tcp_transport` + **`hip_transport`** + mooncake-common 依赖闭包，逐字入库；
+  gfx1030 编译 + **单卡双进程仿真**（TCP loopback + hip_transport 写 GPU 页，
+  fork 先于 HIP 调用的既有纪律），prefill 实例写 KV 页 → transfer → decode
+  实例读回，位级对拍 + 带宽/延迟测量（下界声明）
+- **批次 P2**：mooncake-store 侧（allocator/对象寻址）按需
+- vLLM 支线：`vllm/distributed/kv_transfer/` connector 框架作编排参考（Python，
+  不逐字）
 
 ## 状态
 
 - [x] pin 定版（本文档）
-- [x] 浅克隆完成
+- [x] 两 pin 浅克隆落地并核验 commit（mooncake @ a00f757 / vllm @ b1388b1）
+- [x] 模块清单对真实目录树核验（本节）
 - [ ] P1 主线搬迁（下一批）
+- [ ] 仿真 driver（P1 内）
