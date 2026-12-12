@@ -46,5 +46,7 @@
 - [x] 仿真 driver（pd_sim.cpp：P2PHANDSHAKE + TCP + 位级 0 mismatch）
 - [x] P2 allocator 家族（2026-12-12：cachelib slab 栈 + offset_allocator，真实 KV 页负载 PASS，mooncake_store/）
 - [x] P3 MasterService 对象寻址（2026-12-12：MountSegment/PutStart 落点/PutEnd/GetReplicaList + 三负对照 PASS，同目录 README P3 节）
+- [x] P4 RPC 服务面（2026-12-12：mooncake_master 守护进程 verbatim + MasterClient 跨进程 RPC 全链 PASS；HA 面 stub 占位如实记录；ylt 重建 YLT_ENABLE_IBV）
 - [x] vLLM 支线盘点（moriio_notes.md：mori.io 原语面 + 编排架构 + 与 mori lab 交汇）
+- [x] mori.io 实装依赖（2026-12-12：依赖链 apt/git/pip 清单 + TCP 后端=SIM 模式判定（MORI_IO_SIM_ENABLE）+ **libmori_io.so 容器内构建成功**；剩余=全包 pip install（mori_cpp pybind））
 - [x] 2b SDMA 并发实验（hardware/sdma_concurrency：copy-hidden 105%，机制前提成立）
