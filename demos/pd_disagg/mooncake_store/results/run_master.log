@@ -1,0 +1,5 @@
+segment mounted: base=0x7f5c13fff010 size=64MB
+3 objects put: addrs = 0x7f5c13fff010 0x7f5c14001410 0x7f5c14003810
+GetReplicaList x3: addresses stable + bytes present
+negative controls: NOT_FOUND / OBJECT_ALREADY_EXISTS / revoke-on-PUTTING verified
+store_master_probe: PASS

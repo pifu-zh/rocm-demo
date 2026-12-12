@@ -41,3 +41,23 @@
   **`Slab::kNumSlabBits = 24`（16MB）** 对齐校验——修为常量后 5/5 稳定
 
 复现：`docker exec gfx-m1 bash <repo>/demos/pd_disagg/mooncake_store/scripts/build_run.sh`
+
+## P3：MasterService 对象寻址大脑（`src/store_master_probe.cpp`）
+
+**主线扩展**（上游 master_service.h 977L 头 + 2250L 实现，verbatim 闭包追加
+segment/task_manager/utils/types/master_metric_manager cpp）：
+
+```
+MountSegment(64MB 宿主段) → 3×PutStart(9216B) → 落点全部在段内且互不重叠
+→ 应用写入 → PutEnd → GetReplicaList 地址稳定 + 字节仍在
+负对照：NOT_FOUND / OBJECT_ALREADY_EXISTS / revoke-on-PUTTING→ExistKey=false
+```
+
+- **对象寻址大脑 = "PutStart 给你落点地址"**：`Replica::Descriptor` 的
+  `buffer_descriptor.buffer_address_` 就是 P1 pd_sim 里传输的远端目标地址——
+  P2 allocator 家族（分配）+ P3 MasterService（寻址）+ P1 transfer（搬运）
+  = store 的完整 KV 对象生命周期
+- **上游语义钉死**：`PutRevoke` 只对 PUTTING 状态对象有效（对已 PutEnd 的
+  COMPLETE 对象撤销 → invalid_replica_status，首轮 driver 即踩，上游日志直说）；
+  重复 PutStart → `OBJECT_ALREADY_EXISTS`
+- 依赖新增：boost（task_manager 的 functional/hash）

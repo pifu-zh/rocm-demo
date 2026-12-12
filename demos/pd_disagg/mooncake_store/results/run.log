@@ -1,0 +1,7 @@
+[cachelib] pool 'kv' id=0 created (256 MB, slab=16 MB)
+[cachelib] 8000 allocs of 9216B: 8000 ok, 56064.4 K allocs/s
+[cachelib] slab-tail sentinels: intact
+[cachelib] churn: freed 4000, refill 0/4000 fail, 65550.1 K allocs/s
+[offset] 8000 allocs of 9216B: 8000 ok, 29523.5 K allocs/s
+[offset] after freeing half: handles=4000
+store_probe: PASS

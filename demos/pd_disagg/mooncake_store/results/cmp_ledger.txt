@@ -1,5 +1,7 @@
 == cmp ledger (Mooncake v0.3.9 @ a00f757) ==
 OK  include/master_config.h
+OK  include/segment.h
+OK  include/master_service.h
 OK  include/types.h
 OK  include/utils.h
 OK  include/config_helper.h
@@ -47,6 +49,8 @@ OK  include/eviction_strategy.h
 OK  include/hybrid_metric.h
 OK  src/allocator.cpp
 OK  src/offset_allocator.cpp
+OK  src/master_metric_manager.cpp
+OK  src/types.cpp
 OK  src/cachelib_memory_allocator/.gitignore
 OK  src/cachelib_memory_allocator/CMakeLists.txt
 OK  src/cachelib_memory_allocator/MemoryPoolManager.cpp
@@ -56,3 +60,7 @@ OK  src/cachelib_memory_allocator/SlabAllocator.cpp
 OK  src/cachelib_memory_allocator/Slab.cpp
 OK  src/cachelib_memory_allocator/.clang-format
 OK  src/cachelib_memory_allocator/MemoryAllocator.cpp
+OK  src/utils.cpp
+OK  src/segment.cpp
+OK  src/task_manager.cpp
+OK  src/master_service.cpp
